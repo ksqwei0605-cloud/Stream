@@ -1,0 +1,101 @@
+# HANDOFF — 科研交接指南（2026-12-07 引导阶段检查点）
+
+> 给一个完全没看过历史对话的新 Chief Scientist：读完本文件 + 指向的局部文件，即可接管实验室。
+
+## 一、实验室总体目标与授权边界
+
+- 项目：M3-Agent（流式音视频长期记忆图 + 问答）。
+- 核心科学问题：写入时看不到未来查询、存储受限的流式环境中，如何保留支持未来跨事件/跨实体/跨模态推理的证据？
+- 授权：常规科研决策权已委托 Chief Scientist（详见 `LAB_CHARTER.md` §2）。不得擅自购买付费服务、泄露凭据、伪造结果、提前全量评测、在用户叫停后继续。
+- 唯一审批节点：全部初始 Idea 探索完成后，再询问是否全量评测。
+
+## 二、当前总体科研进度
+
+- **阶段**：BOOTSTRAP（引导完成，尚未启动首个实验）。
+- 14 个初始 Idea（I01–I14 → H001–H014）已注册，优先级已排（见 `lab_state/IDEA_REGISTRY.json` 与 `LAB_STATUS.json`）。
+- 知识库已完整读取：`14_benchmark_idea_pool`（14 个 Idea + BENCHMARK_MAP/CORRECTIONS/MODEL_AND_API_PLAN）、`00_strategy`（PROJECT_CONTEXT/LOCAL_PROJECT_AUDIT）。
+- 尚未跑任何实验。所有"预期结果"仍是假设。
+
+## 三、Idea 状态表
+
+| ID | 源 | 名称 | 优先级 | 状态 |
+|---|---|---|---|---|
+| H001 | I01 | 四信号视觉 Token 压缩 | P0(tier1) | DESIGNING |
+| H010 | I10 | 最近目击核验旧状态 | P0(tier1) | UNSTARTED |
+| H005 | I05 | 粗到细门控自适应深度 | P0(tier1) | UNSTARTED |
+| H002 | I02 | 静态证据锚点 | P1 | UNSTARTED |
+| H006 | I06 | 字幕-画面双通道定位 | P1 | UNSTARTED |
+| H011 | I11 | 多轮指代与出处 | P1 | UNSTARTED |
+| H012 | I12 | 主动提醒时机 | P1 | UNSTARTED |
+| H003/H004/H007/H009/H013 | — | 其余 | P2 | UNSTARTED |
+| H008/H014 | — | 目标裁剪/环境声 | P3(有条件) | UNSTARTED |
+
+## 四、当前最重要的科研发现（来自审计，非本轮实验）
+
+1. 记忆预算 99.3% 被 3072 维 float64 向量占据（49.18MB/49.54MB），"节点数/边数"不是有效容量指标。
+2. 在线前缀按 `node_id` 截断（非因果），有未来信息泄漏 + 假性遗忘两个方向缺陷。
+3. voice/img 节点无时间戳；实体等价硬并查集不可撤销。
+4. 图 27/62 vs 字幕 43/62 不是压缩对照，是两套信息系统对照。
+
+## 五、已否证方向
+
+- 无（本轮尚未实验）。仅一条工程结论：换 hf-mirror 无法加速下载，瓶颈是服务器出口带宽 ~10MB/s（见 DECISION_LOG D002）。
+
+## 六、活跃实验与恢复命令
+
+- **远程**：模型下载脚本 `/root/autodl-tmp/models/download_models.sh` 正在顺序下载大模型（当前 35B-A3B，32B/30B/27B 排队）。约需 11 小时。检查：`du -sh /root/autodl-tmp/models/*`。
+- **无**本地/远程实验进程（尚未启动首个实验）。
+
+## 七、代码与 GitHub 状态
+
+- 本地仓库：`D:\M3Agent-Research-Lab`，main 分支，已首次提交。
+- GitHub：SSH 密钥（`~/.ssh/id_ed25519`）确认映射 `ksqwei0605-cloud`；**私有仓库尚未创建**（gh 未安装，缺 API token；git 传输层已可用）。
+- 服务器：github.com/huggingface.co 直连被墙，代码同步用 scp/rsync。
+
+## 八、待完成审查任务
+
+- 无（Gate 1 假设审查需在实验开始前逐 Idea 做）。
+
+## 九、尚未验证的科学假设
+
+- H001：组合信号(变化+语义+覆盖)在同 token 预算下优于单信号（I01 §1）。
+- H010：旧证据+最近可见证据 优于 旧证据+最新帧。
+- H005：先摘要答+门控下钻 在固定预算下优于固定 k。
+
+## 十、下一批任务与优先级
+
+1. 【P0】构建公共实验框架 `core/`：统一 VLM 调用器(Qwen3-VL 4B/8B)、StreamingBench 前缀取帧数据加载器、MCQ 评估器、budget 记账。
+2. 【P0】H001 首个 smoke run（StreamingBench Real-Time 视觉，20 视频，G=64，uniform/diff/semantic/dominance 四臂）。
+3. 【P1】建立探索集/开发集/封存测试集划分 + data_manifest。
+4. 【P1】创建 GitHub private 仓库（需安装 gh 或获取 token）。
+
+## 十一、必须阅读的科研文件
+
+- `LAB_CHARTER.md`（宪章）
+- `lab_state/LAB_STATUS.json`、`RESOURCE_REGISTRY.json`、`IDEA_REGISTRY.json`、`TASK_QUEUE.json`
+- 知识库：`D:\ObsidianNote\...\research\14_benchmark_idea_pool\`（README/BENCHMARK_MAP/CORRECTIONS/EXECUTION_GUIDE + 各 Ixx）
+- 审计：`00_strategy\LOCAL_PROJECT_AUDIT.md`（十条硬事实，尤其第 9 条补充）
+
+## 十二、新会话启动和恢复步骤
+
+1. 读本文件 + `LAB_CHARTER.md` + `lab_state/LAB_STATUS.json`。
+2. 连服务器：`ssh -p 27158 root@connect.weste.seetacloud.com`（本机 id_ed25519 已配免密）。
+3. 查模型下载进度：`du -sh /root/autodl-tmp/models/*`。
+4. 从 TASK_QUEUE.json 的 P0 任务继续（先建框架，再跑 H001 smoke）。
+
+## 十三、当前已知错误与注意事项
+
+- 服务器 SSH 偶发 DNS 解析失败（`Could not resolve hostname`），重试即可。
+- 服务器 `vllm` import 报错（未确认可用）；首选 transformers 直接加载。
+- huggingface_hub 的 brotli 已升级到 1.2.1（否则 hf-mirror 下载崩溃）。
+- 服务器带宽 ~10MB/s 封顶，大模型下载慢是常态。
+
+## 十四、哪些工作绝对不需要重新进行
+
+- 知识库与审计文档的读取（已完整沉淀到本目录的状态文件）。
+- 服务器环境/数据/模型盘点（已写入 RESOURCE_REGISTRY.json）。
+- 实验室目录结构、宪章、Agent 角色定义（已建好）。
+
+## 十五、是否允许进入全量评测阶段
+
+**否。** 全部初始 Idea 尚未探索完成，禁止全量评测与封存测试集访问。
