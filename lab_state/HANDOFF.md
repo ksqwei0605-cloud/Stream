@@ -43,8 +43,11 @@
 
 ## 六、活跃实验与恢复命令
 
-- **远程**：模型下载脚本 `/root/autodl-tmp/models/download_models.sh` 正在顺序下载大模型（当前 35B-A3B，32B/30B/27B 排队）。约需 11 小时。检查：`du -sh /root/autodl-tmp/models/*`。
-- **无**本地/远程实验进程（尚未启动首个实验）。
+- **远程实验（2026-12-07 夜启动，整夜跑）**：
+  - tmux 会话 `h001v1`：H001 V1 帧级对比，dev 50 视频/250 题，5 策略(uniform/recent/diff/random/semantic)，**8B 主 reader**。
+  - 检查：`tmux ls`；`tail -f /root/autodl-tmp/M3Agent-Research-Lab/runs/h001_v1_e003_dev50_8b.log`
+  - 结果：`/root/autodl-tmp/M3Agent-Research-Lab/runs/h001_v1_e003_dev50_8b.json`（跑完有 `结果写入` 标记）。
+- **远程**：模型下载脚本 `/root/autodl-tmp/models/download_models.sh` 继续顺序下载（35B-A3B 已完成，32B 下载中，30B/27B 排队）。检查：`du -sh /root/autodl-tmp/models/*`。
 
 ## 七、代码与 GitHub 状态
 
@@ -80,8 +83,9 @@
 
 1. 读本文件 + `LAB_CHARTER.md` + `lab_state/LAB_STATUS.json`。
 2. 连服务器：`ssh -p 27158 root@connect.weste.seetacloud.com`（本机 id_ed25519 已配免密）。
-3. 查模型下载进度：`du -sh /root/autodl-tmp/models/*`。
-4. 从 TASK_QUEUE.json 的 P0 任务继续（先建框架，再跑 H001 smoke）。
+3. 查整夜实验是否完成：`tmux ls`；`tail /root/autodl-tmp/M3Agent-Research-Lab/runs/h001_v1_e003_dev50_8b.log`；结果在 `runs/h001_v1_e003_dev50_8b.json`。
+4. 查模型下载：`du -sh /root/autodl-tmp/models/*`。
+5. 收结果 → 配对统计（bootstrap CI）→ 判定帧级结论是否成立 → 决定 V2（patch 级诊断）。
 
 ## 十三、当前已知错误与注意事项
 
