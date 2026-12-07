@@ -29,8 +29,23 @@
       "result": {"uniform": 0.917, "recent": 0.833, "diff": 0.833, "random": 0.750},
       "notes": "n=12 过小不足以下结论；方向合理(uniform 强基线)。需扩量。",
       "server": "autodl-container-es9uv7q8f0-03815335",
-      "code_commit": "working-tree",
+      "code_commit": "81c96c9",
       "log_path": null
+    },
+    {
+      "run_id": "H001-V0-E002-R01",
+      "idea": "H001",
+      "variant": "V1(帧级退化)",
+      "type": "exploration",
+      "description": "四策略帧级选择对比扩量 n=40/10视频",
+      "status": "DONE",
+      "date": "2026-12-07",
+      "config": {"model": "Qwen3-VL-4B-Instruct", "pool_frames": 32, "keep_frames": 16, "max_samples": 40, "max_videos": 10},
+      "result": {"uniform": 0.825, "recent": 0.775, "diff": 0.800, "random": 0.800},
+      "notes": "负结果：帧级 diff≈random≈uniform，recent 最差。帧级无信号，杠杆在 patch/token 级。见 V1_REFLECTION.md。",
+      "server": "autodl-container-es9uv7q8f0-03815335",
+      "code_commit": "81c96c9",
+      "log_path": "runs/h001_v1_e001_40q.log"
     }
   ]
 }
