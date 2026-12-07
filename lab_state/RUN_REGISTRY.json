@@ -7,14 +7,29 @@
       "idea": "H001",
       "variant": "V0",
       "type": "smoke",
-      "description": "端到端 pipeline 验证：StreamingBench 数据加载 + 前缀取帧 + Qwen3-VL-4B MCQ + 评估",
+      "description": "端到端 pipeline 验证：数据加载 + 前缀取帧 + Qwen3-VL-4B MCQ + 评估",
       "status": "PASS",
       "date": "2026-12-07",
       "config": {"model": "Qwen3-VL-4B-Instruct", "num_frames": 8, "max_samples": 2, "max_videos": 1},
       "result": {"n": 2, "acc": 1.0},
-      "notes": "2/2 正确；修复 transformers hub-kernels 加载失败(USE_HUB_KERNELS=NO + use_kernels=False)",
+      "notes": "2/2 正确；修复 transformers hub-kernels 加载失败",
       "server": "autodl-container-es9uv7q8f0-03815335",
-      "code_commit": "local-working-tree (未提交快照)",
+      "code_commit": "b63c544",
+      "log_path": null
+    },
+    {
+      "run_id": "H001-V0-E001-R01",
+      "idea": "H001",
+      "variant": "V1(帧级退化)",
+      "type": "smoke",
+      "description": "四策略帧级选择对比：uniform/recent/diff/random，M=32池 K=16帧",
+      "status": "PASS",
+      "date": "2026-12-07",
+      "config": {"model": "Qwen3-VL-4B-Instruct", "pool_frames": 32, "keep_frames": 16, "max_samples": 12, "max_videos": 4},
+      "result": {"uniform": 0.917, "recent": 0.833, "diff": 0.833, "random": 0.750},
+      "notes": "n=12 过小不足以下结论；方向合理(uniform 强基线)。需扩量。",
+      "server": "autodl-container-es9uv7q8f0-03815335",
+      "code_commit": "working-tree",
       "log_path": null
     }
   ]

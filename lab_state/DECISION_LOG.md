@@ -24,3 +24,8 @@
 
 ### D005 — 待办：GitHub 认证
 - **状态**：gh 未安装（可 winget 安装）；git 已配 GCM + SSH 密钥(id_ed25519/id_rsa)；github.com 可达(200)。需确认 SSH 密钥映射到 ksqwei0605-cloud 账号后创建 private 仓库。
+
+### D006 — GitHub 仓库确定并推送（2026-12-07）
+- **决策**：使用用户建好的仓库 `git@github.com:ksqwei0605-cloud/Stream.git`，SSH 推送；本地 main 已推到 origin/main。
+- **理由**：SSH 密钥已映射 ksqwei0605-cloud；用户选定仓库名 Stream。
+- **用户反馈**：遇到 GitHub 这类基础设施问题不要停止实验，继续做；用户自己会看问题；有需要才每 2 小时提醒（已设 Cron 每 2h 检查）。
