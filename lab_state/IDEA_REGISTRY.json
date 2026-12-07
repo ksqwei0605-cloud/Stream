@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "description": "全部初始科研 Idea 注册表。I01-I14 映射为 H001-H014。",
+  "ideas": [
+    {"id": "H001", "source_id": "I01", "name": "四信号视觉 Token 压缩", "category": "写入侧/压缩", "one_liner": "固定每帧 token 预算下，变化+语义+覆盖(+静态锚点)四信号组合 vs 单信号/均匀/随机", "data": "StreamingBench RT 10项 + OVO RT6/Backward3 + Video-MME 中长", "difficulty": "低", "duration": "3-4天", "priority": "P0", "tier": 1, "status": "DESIGNING", "parent": null},
+    {"id": "H002", "source_id": "I02", "name": "静态证据锚点", "category": "写入侧/压缩", "one_liner": "差分压缩丢静态证据；加 anchor pool 救回计数/存在/回看题", "data": "OVO EPM/HLD + Streaming MCU/CT/OP/SU + Video-MME 计数", "difficulty": "中", "duration": "3-4天", "priority": "P1", "tier": 2, "status": "UNSTARTED", "parent": null},
+    {"id": "H003", "source_id": "I03", "name": "动作起始加密采样", "category": "写入侧/采样", "one_liner": "相同实际写入率下，变化触发连拍 vs 固定/随机连拍", "data": "OVO ASI/ACR + Streaming ACP/EU/CT", "difficulty": "中", "duration": "3-4天", "priority": "P2", "tier": 3, "status": "UNSTARTED", "parent": null},
+    {"id": "H004", "source_id": "I04", "name": "事件卡 + 多尺度图", "category": "写入侧/记忆组织", "one_liner": "长视频记卡还是记帧；图是否额外收益", "data": "Video-MME 中长 + OVO Backward + Streaming CS/EU", "difficulty": "中", "duration": "3-4天", "priority": "P2", "tier": 3, "status": "UNSTARTED", "parent": null},
+    {"id": "H005", "source_id": "I05", "name": "粗到细门控与自适应深度", "category": "读取侧/检索", "one_liner": "先摘要答，证据不够再下钻；何时停、多深、预算怎么分", "data": "Video-MME 中长 + OVO 回看/实时 + Streaming RT", "difficulty": "中", "duration": "3-4天", "priority": "P0", "tier": 1, "status": "UNSTARTED", "parent": null},
+    {"id": "H006", "source_id": "I06", "name": "字幕-画面双通道定位", "category": "读取侧/检索", "one_liner": "同一批16帧，信字幕还是信画面，或双路", "data": "Streaming Omni/Contextual + Video-MME 有字幕子集", "difficulty": "中", "duration": "3-4天", "priority": "P1", "tier": 2, "status": "UNSTARTED", "parent": null},
+    {"id": "H007", "source_id": "I07", "name": "时间几何：点/区间/端点", "category": "读取侧/检索", "one_liner": "把 n秒前/过去n秒 编译成点/区间/端点采样", "data": "OVO 含时间词子集 + Video-MME 时间类题", "difficulty": "中高", "duration": "3-4天", "priority": "P2", "tier": 3, "status": "UNSTARTED", "parent": null},
+    {"id": "H008", "source_id": "I08", "name": "目标局部裁剪（降级版）", "category": "读取侧/视觉", "one_liner": "无真值框时，自动检测+半全景/半局部是否提升小目标题", "data": "Video-MME Spatial/Object + OVO OJR/STU/ATR", "difficulty": "高", "duration": "4-5天", "priority": "P3", "tier": 4, "status": "UNSTARTED", "parent": null},
+    {"id": "H009", "source_id": "I09", "name": "跨模态条件增益", "category": "读取侧/多模态", "one_liner": "按模态 dropout 性能差分配视觉/音频/文本预算", "data": "Streaming Omni-Source + Video-MME 模态阶梯", "difficulty": "高", "duration": "4-5天", "priority": "P2", "tier": 3, "status": "UNSTARTED", "parent": null},
+    {"id": "H010", "source_id": "I10", "name": "最近目击核验旧状态", "category": "状态/交互", "one_liner": "旧证据+最近可见证据 vs 旧证据+最新帧", "data": "Streaming MCU/ACU/CT + OVO OJR/ATR/SSR", "difficulty": "低中", "duration": "2-3天", "priority": "P0", "tier": 1, "status": "UNSTARTED", "parent": null},
+    {"id": "H011", "source_id": "I11", "name": "多轮指代与出处", "category": "状态/交互", "one_liner": "继承有出处的指代，不继承上一轮猜测", "data": "Streaming SQA + MCU 对照", "difficulty": "中", "duration": "2-3天", "priority": "P1", "tier": 2, "status": "UNSTARTED", "parent": null},
+    {"id": "H012", "source_id": "I12", "name": "主动提醒时机", "category": "状态/交互", "one_liner": "相同误报率下，双阈值是否更早正确响应", "data": "Streaming PO + OVO Forward", "difficulty": "中", "duration": "2-3天", "priority": "P1", "tier": 2, "status": "UNSTARTED", "parent": null},
+    {"id": "H013", "source_id": "I13", "name": "预算分配三本账", "category": "系统/预算", "one_liner": "写入/活动/归档/读出四个口袋怎么分；先做 active vs archive", "data": "Streaming + OVO + Video-MME", "difficulty": "中高", "duration": "4-5天", "priority": "P2", "tier": 3, "status": "UNSTARTED", "parent": null},
+    {"id": "H014", "source_id": "I14", "name": "环境声定位同刻画面", "category": "系统/音频", "one_liner": "同一段声音下，声音窗取帧 vs 均匀/视觉语义取帧", "data": "Streaming Omni-Source SD/MA", "difficulty": "高", "duration": "4-5天", "priority": "P3", "tier": 4, "status": "UNSTARTED", "parent": null}
+  ]
+}

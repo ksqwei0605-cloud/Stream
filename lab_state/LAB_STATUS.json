@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07",
+  "phase": "BOOTSTRAP",
+  "project": "M3Agent-Research-Lab (PROJECT PROMETHEUS)",
+  "core_question": "写入时看不到未来查询、存储受限的流式环境中，如何保留支持未来跨事件/跨实体/跨模态推理的证据？",
+  "counts": {
+    "initial_ideas": 14,
+    "derived_ideas": 0,
+    "completed_exploration": 0,
+    "in_progress": 0,
+    "unstarted": 14
+  },
+  "priority_tier": {
+    "tier1_first": ["H001", "H010", "H005"],
+    "tier2": ["H002", "H006", "H011", "H012"],
+    "tier3": ["H003", "H004", "H007", "H009", "H013"],
+    "tier4_conditional": ["H008", "H014"]
+  },
+  "active_experiments": [],
+  "remote_jobs": {
+    "model_download": "下载脚本 /root/autodl-tmp/models/download_models.sh 顺序下载中（35B-A3B 进行中，大模型 32B/30B/27B 排队）",
+    "bandwidth_note": "服务器出口带宽约 9-10 MB/s 封顶，换源不加速"
+  },
+  "last_checkpoint": null,
+  "key_findings": [
+    "记忆预算 99.3% 被 3072 维 float64 向量占据（49.18MB/49.54MB），节点数不是有效容量指标",
+    "在线前缀按 node_id 截断（非因果），存在未来信息泄漏与假性遗忘两个方向缺陷",
+    "voice/img 节点无时间戳；实体等价硬并查集不可撤销",
+    "图 vs 字幕(43.5% vs 69.4%)不是压缩对照，是两个信息系统对照"
+  ],
+  "main_blockers": [
+    "原始视频在本地不可用（需用服务器三套基准数据重新获取视频/音频）",
+    "服务器带宽 9MB/s，大模型下载需约 11 小时",
+    "GitHub CLI(gh) 未安装，需处理认证后创建 private 仓库"
+  ],
+  "next_batch": [
+    "初始化 .claude/agents 角色定义",
+    "盘点服务器 Python/CUDA/框架环境，写 RESOURCE_REGISTRY",
+    "读 I10/I05 详细规格，制定 H001 首批实验方案",
+    "处理 GitHub 认证并创建 private 仓库",
+    "建立探索集/开发集/封存测试集划分"
+  ],
+  "github_sync": "未初始化（gh 未安装，待处理认证）",
+  "full_eval_authorized": false
+}

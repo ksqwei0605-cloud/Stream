@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "description": "科研思想谱系：初始 Idea 映射 + 后续衍生/分支关系。禁止删除失败分支。",
+  "initial_mapping": {
+    "I01": "H001", "I02": "H002", "I03": "H003", "I04": "H004",
+    "I05": "H005", "I06": "H006", "I07": "H007", "I08": "H008",
+    "I09": "H009", "I10": "H010", "I11": "H011", "I12": "H012",
+    "I13": "H013", "I14": "H014"
+  },
+  "source_note": "初始 Idea 来自 D:\\ObsidianNote\\Note\\10_Projects\\M3Agent\\2.参考文献\\research\\14_benchmark_idea_pool（I01-I14）。",
+  "nodes": [
+    {"id": "H001", "parent": null, "inspired_by": ["P014_TimeChatOnline", "P006_SAVEMem", "P041_VisionZip", "P038_ToMe"], "status": "active"},
+    {"id": "H002", "parent": null, "inspired_by": ["H001(静态锚点接口)"], "status": "active"},
+    {"id": "H005", "parent": null, "inspired_by": ["A2+A6合并(12目录)", "P046_MemGPT", "P024_VideoTapestry"], "status": "active"},
+    {"id": "H010", "parent": null, "inspired_by": ["13-04(Codex)", "P023_ReflectWorldMM"], "status": "active"}
+  ],
+  "branches": [],
+  "derived_ideas": []
+}

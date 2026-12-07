@@ -1,0 +1,26 @@
+# DECISION_LOG — 科研决策日志
+
+> 记录 Chief Scientist 的关键决策及其理由。按时间倒序追加，不修改历史条目。
+
+## 2026-12-07
+
+### D001 — 实验室工作目录定位
+- **决策**：实验室代码+状态置于本地 `D:\M3Agent-Research-Lab`（git/GitHub + 便捷开发），云服务器 `/root/autodl-tmp/M3Agent-Research-Lab` 放完整克隆执行计算；两者通过 git 同步。
+- **理由**：(1) 宪章 §8 明确「本地负责科研管理/代码开发/文件维护，云负责计算」；(2) 计算、模型、数据都在服务器，代码需在服务器执行；(3) 本地 Write/Edit 工具便捷，git 双向同步兼顾两者。
+- **备注**：不将实验产物写入 Obsidian 原始知识库（只读）。
+
+### D002 — 换 hf-mirror 加速下载的结论：瓶颈在服务器出口带宽
+- **决策**：不改用 hf-mirror 做大模型加速（原方案），因为实测瓶颈是服务器出口带宽约 9-10 MB/s，与下载源无关。
+- **证据**：仅 ModelScope×3 = 9MB/s；ModelScope×3 + aria2c 16连接灌 hf-mirror 仍 = 9MB/s；hf-mirror 单流 curl 下 2GB 超时(<17MB/s)。三种方式总 RX 全被压在 ~9MB/s。
+- **附带修复**：hf-mirror 曾因 `brotli 1.0.9` 版本 bug 无法用（httpx2 解压崩溃），升级 `brotli 1.2.1` 后恢复，现可作为可用兜底源。
+
+### D003 — 首轮实验主 reader 用本地模型，不依赖 API
+- **决策**：I01/I05/I10 首轮 smoke/主表用本地 Qwen3-VL-4B（smoke）/8B（主表），评估用 MCQ 字母精确匹配；API 仅用于上界/裁判/hard case 子集。
+- **理由**：本地模型已下载完成且可复现；API 走 Autodl 代理（Claude/Gemini）用于上界，避免首轮被 API 配额/限流阻塞。
+
+### D004 — 初始 Idea 编号映射
+- **决策**：I01→H001 … I14→H014，H 编号作为实验室规范 ID，I 编号保留为 source_id。
+- **理由**：宪章 §5/§23 示例用 HXXX，便于分支 H001-A-V1 命名与谱系记录。
+
+### D005 — 待办：GitHub 认证
+- **状态**：gh 未安装（可 winget 安装）；git 已配 GCM + SSH 密钥(id_ed25519/id_rsa)；github.com 可达(200)。需确认 SSH 密钥映射到 ksqwei0605-cloud 账号后创建 private 仓库。

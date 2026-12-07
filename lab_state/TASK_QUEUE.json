@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07",
+  "tasks": [
+    {"id": "T001", "idea": "H001", "variant": "V0", "type": "experiment", "hypothesis": "组合信号(变化+语义+覆盖)在同 token 预算下优于任一单信号", "goal": "H001 首个 smoke run: StreamingBench Real-Time 视觉 10 项, 20 视频, G=64, 4B 冒烟/8B 主表, 实现 uniform/diff/semantic/dominance 四臂", "status": "QUEUED", "priority": "P0", "depends": ["公共数据加载器(StreamingBench 前缀取帧)"], "owner": null, "attempts": 0, "lease": null},
+    {"id": "T002", "idea": "H010", "variant": "V0", "type": "experiment", "hypothesis": "旧证据+最近可见证据 优于 旧证据+最新帧", "goal": "H010 smoke: StreamingBench MCU/ACU 20视频, 8帧, recent8/semantic8/old4+latest4/old4+visible4 四臂", "status": "QUEUED", "priority": "P0", "depends": ["公共数据加载器"], "owner": null, "attempts": 0, "lease": null},
+    {"id": "T003", "idea": "H005", "variant": "V0", "type": "experiment", "hypothesis": "先摘要答、证据不够再下钻 在固定预算下优于固定 k", "goal": "H005 smoke: Video-MME 中/长 50视频, L1摘要 + 门控下钻", "status": "QUEUED", "priority": "P0", "depends": ["公共数据加载器"], "owner": null, "attempts": 0, "lease": null},
+    {"id": "T004", "idea": null, "variant": null, "type": "infra", "hypothesis": null, "goal": "构建公共实验框架: 统一 VLM 调用器(Qwen3-VL 4B/8B)、前缀取帧数据加载器、MCQ 评估器、budget 记账", "status": "IN_PROGRESS", "priority": "P0", "depends": [], "owner": "infra", "attempts": 0, "lease": null},
+    {"id": "T005", "idea": null, "variant": null, "type": "data", "hypothesis": null, "goal": "确定 Stage0 smoke/Stage1 探索集/开发集/封存测试集 划分, 建 data_manifest, 对 OVO/Streaming 分母", "status": "QUEUED", "priority": "P1", "depends": [], "owner": null, "attempts": 0, "lease": null},
+    {"id": "T006", "idea": null, "variant": null, "type": "github", "hypothesis": null, "goal": "安装 gh 或配置 SSH, 创建 private 仓库 M3Agent-Research-Lab, 首次提交", "status": "QUEUED", "priority": "P1", "depends": [], "owner": null, "attempts": 0, "lease": null},
+    {"id": "T007", "idea": null, "variant": null, "type": "roles", "hypothesis": null, "goal": "建立 .claude/agents/ 下 7 个科研角色定义文件", "status": "QUEUED", "priority": "P2", "depends": [], "owner": null, "attempts": 0, "lease": null}
+  ]
+}

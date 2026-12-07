@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-07",
+  "server": {
+    "provider": "AutoDL (Seetacloud)",
+    "host": "connect.weste.seetacloud.com",
+    "port": 27158,
+    "user": "root",
+    "container_hostname": "autodl-container-es9uv7q8f0-03815335",
+    "ssh": "ssh -p 27158 root@connect.weste.seetacloud.com (本机 ~/.ssh/id_ed25519 已配免密)",
+    "os": "Ubuntu 22.04.5 LTS",
+    "data_disk": "/root/autodl-tmp (1.1T, 剩余约 587G)",
+    "note": "github.com / huggingface.co 从服务器直连被墙；git clone 走 ghfast.top 代理；代码同步建议用 scp/rsync 而非 git clone"
+  },
+  "hardware": {
+    "gpu": "NVIDIA RTX 6000D, 85651 MiB (85GB), driver 595.71.05, 当前空闲",
+    "cpu": "208 vCPU",
+    "ram": "~1 TiB",
+    "bandwidth_cap": "~10 MB/s (≈100 Mbps, 实测封顶, 换源不加速)"
+  },
+  "software": {
+    "python": "/root/miniconda3/bin/python 3.12.3",
+    "torch": "2.8.0+cu128 (CUDA 12.8, cuda available=True)",
+    "transformers": "5.26.0",
+    "vllm": "未确认(import 报错)",
+    "tools": "git 2.34.1, git-lfs, aria2 1.36, tmux, ffmpeg/ffprobe, huggingface_hub 2.6.0 (已修 brotli 1.2.1)"
+  },
+  "benchmarks": {
+    "root": "/root/autodl-tmp/benchmarks",
+    "StreamingBench": {"size": "202.6 GB", "path": "/root/autodl-tmp/benchmarks/StreamingBench", "role": "流式主战场", "note": "videos 目录结构待确认(顶层仅4项, 可能分子目录)"},
+    "OVO-Bench": {"size": "199.6 GB", "path": "/root/autodl-tmp/benchmarks/OVO-Bench", "role": "回看/当下/等待", "note": "标注数需 Gate0 对分母"},
+    "Video-MME": {"size": "101.0 GB", "path": "/root/autodl-tmp/benchmarks/Video-MME", "role": "离线长视频泛化", "note": "含 subtitles/ 目录"}
+  },
+  "models": {
+    "root": "/root/autodl-tmp/models",
+    "done": ["Qwen3-VL-4B-Instruct(smoke reader)", "Qwen3-VL-8B-Instruct(主 reader)", "Qwen3-ASR-1.7B", "Qwen3-ForcedAligner-0.6B", "Qwen3-VL-Embedding-2B"],
+    "downloading": ["Qwen3.5-35B-A3B(agent 主控)"],
+    "pending": ["Qwen3-VL-32B-Instruct", "Qwen3-VL-30B-A3B-Instruct", "Qwen3-Omni-30B-A3B-Instruct", "Qwen3.5-27B", "Qwen3-VL-Embedding-8B", "Qwen3-VL-Reranker-2B", "Qwen3-Embedding-8B", "siglip2/grounding-dino/sam2.1/clap/whisper"]
+  },
+  "api": {
+    "gateway": "Autodl 代理 (实测可达)",
+    "anthropic_base": "https://www.autodl.art/api/v1/anthropic (Claude native)",
+    "gemini_base": "https://www.autodl.art/api/v1/gemini/v1beta/models (Gemini native)",
+    "models_available": ["claude-opus-5-5(决策/裁判)", "gemini-3.5-flash(视频/音频; 3.8 返回503)"],
+    "config_file": "本地 14_benchmark_idea_pool/api_config.local.json (含 key, 不打印不提交)",
+    "note": "OpenRouter 服务器可达但未配 key; OpenAI/Gemini 直连不可用; 首轮实验主 reader 用本地模型, API 仅上界/裁判"
+  },
+  "knowledge_base": {
+    "root": "D:\\ObsidianNote\\Note\\10_Projects\\M3Agent\\2.参考文献\\research",
+    "ideas": "14_benchmark_idea_pool (I01-I14)",
+    "literature": "01_literature/papers (54篇 P001-P054)",
+    "project_code": "D:\\ObsidianNote\\Note\\10_Projects\\M3Agent\\1.project (只读参考, 无原始视频/权重)"
+  }
+}
