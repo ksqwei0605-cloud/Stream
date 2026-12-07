@@ -1,5 +1,21 @@
 {
   "schema_version": "1.0",
   "description": "所有实验运行的索引。Run ID 格式: HXXX-V<ver>-E<exp>-R<run>。",
-  "runs": []
+  "runs": [
+    {
+      "run_id": "H001-V0-E000-R01",
+      "idea": "H001",
+      "variant": "V0",
+      "type": "smoke",
+      "description": "端到端 pipeline 验证：StreamingBench 数据加载 + 前缀取帧 + Qwen3-VL-4B MCQ + 评估",
+      "status": "PASS",
+      "date": "2026-12-07",
+      "config": {"model": "Qwen3-VL-4B-Instruct", "num_frames": 8, "max_samples": 2, "max_videos": 1},
+      "result": {"n": 2, "acc": 1.0},
+      "notes": "2/2 正确；修复 transformers hub-kernels 加载失败(USE_HUB_KERNELS=NO + use_kernels=False)",
+      "server": "autodl-container-es9uv7q8f0-03815335",
+      "code_commit": "local-working-tree (未提交快照)",
+      "log_path": null
+    }
+  ]
 }
