@@ -27,12 +27,21 @@ def main():
     ap.add_argument("--strategies", default="uniform,recent,diff,random")
     ap.add_argument("--max-samples", type=int, default=12)
     ap.add_argument("--max-videos", type=int, default=4)
+    ap.add_argument("--split", default=None, help="dev/rest/test；None=不按划分过滤")
     ap.add_argument("--out", default=None)
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     strategies = [s.strip() for s in args.strategies.split(",")]
 
     questions = streamingbench.load_questions()
+    if args.split:
+        import json
+        split_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "configs", "data_split.json")
+        with open(split_path) as f:
+            split = json.load(f)
+        allowed = set(split[f"{args.split}_videos"])
+        questions = [q for q in questions if streamingbench.parse_question_id(q["question_id"]) in allowed]
+        print(f"[v1] 划分过滤到 {args.split}: {len(questions)} 题", flush=True)
     seen = []
     subset = []
     for q in questions:
