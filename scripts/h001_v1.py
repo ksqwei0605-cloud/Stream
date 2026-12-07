@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core.datasets import streamingbench
 from core.compression.frame_select import STRATEGIES
+from core.compression.semantic import SemanticSelector
 from core.evaluation import mcq_eval
 from core.models.vlm_runner import Qwen3VLRunner
 
@@ -22,6 +23,7 @@ from core.models.vlm_runner import Qwen3VLRunner
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="/root/autodl-tmp/models/Qwen3-VL-4B-Instruct")
+    ap.add_argument("--semantic-model", default="/root/autodl-tmp/models/Qwen3-VL-Embedding-2B")
     ap.add_argument("--pool-frames", type=int, default=32, help="候选池帧数 M")
     ap.add_argument("--keep-frames", type=int, default=16, help="每策略保留帧数 K")
     ap.add_argument("--strategies", default="uniform,recent,diff,random")
@@ -55,12 +57,16 @@ def main():
     print(f"[v1] {len(subset)} 题 / {len(seen[:args.max_videos])} 视频，策略 {strategies}", flush=True)
 
     runner = Qwen3VLRunner(args.model)
+    semantic = SemanticSelector(args.semantic_model) if "semantic" in strategies else None
 
     per_strategy = {s: [] for s in strategies}
     for i, q in enumerate(subset):
         pool = streamingbench.extract_prefix_frames(q["video_path"], q["time_seconds"], args.pool_frames)
         for s in strategies:
-            sel = STRATEGIES[s](pool, args.keep_frames) if s != "random" else STRATEGIES[s](pool, args.keep_frames, args.seed)
+            if s == "semantic":
+                sel = semantic.select(pool, args.keep_frames)
+            else:
+                sel = STRATEGIES[s](pool, args.keep_frames) if s != "random" else STRATEGIES[s](pool, args.keep_frames, args.seed)
             t0 = time.time()
             r = runner.answer_mcq(q["question_id"], q["question"], q["options_list"], sel)
             per_strategy[s].append({

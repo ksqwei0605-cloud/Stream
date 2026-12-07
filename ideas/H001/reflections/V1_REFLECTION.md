@@ -15,6 +15,10 @@ H1 假设：时间新颖度（变化优先）应优于均匀采样——变化�
 
 diff ≈ random，uniform 名义最高但差异在噪声内（±2 题，无统计显著）；唯一较稳的信号是 **recent 最差**。
 
+**补充（semantic 臂，n=16, dev 划分）**：semantic 81.25% ≈ uniform 81.25%。三个 query-independent 信号（变化/语义/覆盖）在帧级**均不赢** uniform，帧级负结果完整。
+
+**patch 级可行性（2026-12-08）**：视觉塔可访问 `model.model.visual`（patch_embed/blocks），可提取 patch 特征算三信号；re-injection 需自定义 forward。
+
 ## C. 为什么
 - StreamingBench 是「伪流式」：查询点是离散的，前缀内均匀覆盖已足够；帧级「变化」不带来额外证据。
 - recent 最差 → 前缀**早期帧（场景建立/上下文）不可丢**，recency 偏置有害。
