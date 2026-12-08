@@ -1,16 +1,25 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-08T23:50:00+08:00",
   "protocol": "SUPERVISION_INTEGRATION_PROTOCOL",
-  "last_read_time": null,
-  "last_response_time": null,
-  "last_processed_review_id": null,
+  "last_read_time": "2026-12-08T23:45:00+08:00",
+  "last_response_time": "2026-12-08T23:45:00+08:00",
+  "last_processed_review_id": "AUDIT-20261208-2330",
   "unprocessed_review_ids": [],
-  "adopted_count": 0,
+  "adopted_count": 6,
   "rejected_count": 0,
-  "outstanding_issues": [],
-  "resolved_issues": [],
-  "evidence_links": {},
+  "outstanding_issues": [
+    {"id": "ISSUE-0001", "status": "FIX_IN_PROGRESS", "note": "H011 oracle 传字母 bug 已修脚本，重跑中(h011fix, n=150)"},
+    {"id": "ISSUE-0002", "status": "RESOLVED", "note": "FULL_EVALUATION_PROPOSAL 已加取代抬头"},
+    {"id": "ISSUE-0003", "status": "RESOLVED", "note": "RUN_REGISTRY 已补全全部 run"},
+    {"id": "ISSUE-0004", "status": "RESOLVED", "note": "H011 已移出 CI001 表"}
+  ],
+  "resolved_issues": ["ISSUE-0002", "ISSUE-0003", "ISSUE-0004"],
+  "evidence_links": {
+    "ISSUE-0001": "scripts/h011_v1.py 已修 + 重跑 runs/h011_v1_fixed_150q.json",
+    "ISSUE-0003": "lab_state/RUN_REGISTRY.json 17 条 run",
+    "SUG-0001": "knowledge/WHY_UNIFORM_FLOOR_ANALYSIS.md (r=0.55)"
+  },
   "current_disputes": [],
-  "note": "监督目录 supervision/ 尚未建立（二代 IRIG 待建），建立后开始读取并逐项回应。"
+  "note": "4 issue + 2 suggestion 全部 ACCEPT。ISSUE-0001 整改中（重跑），其余已解决。SUG-0001 地板分析已做（r=0.55，假说合理非定论）。"
 }
