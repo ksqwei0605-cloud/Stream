@@ -11,6 +11,7 @@
 | H001 | 帧级选择（语义/变化/最近/随机） | uniform 74.0% ≈ random > diff/semantic/recent；语义显著差 6.8 分 |
 | H005 | 门控下钻（题型/自一致性） | gated ≈ fixed4 << fixed16；门控信号失效 |
 | H006 | 字幕定位选帧 | uniform 70.0% > subtitle_loc 61.7% |
+| H010 | 证据组合（旧4+新4 端点） | uniform 43.3% > old_latest 35.0% ≈ recent 36.7% |
 
 **机制解释**：这些方法都「偏向某类帧/某时间段」，破坏了 prefix 的完整时间覆盖；而流式 QA 的证据在时间轴上近乎均匀分布（或有系统性的早期上下文重要性）。
 
