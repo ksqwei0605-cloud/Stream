@@ -12,8 +12,11 @@
     {"id": "H001", "parent": null, "inspired_by": ["P014_TimeChatOnline", "P006_SAVEMem", "P041_VisionZip", "P038_ToMe"], "status": "active"},
     {"id": "H002", "parent": null, "inspired_by": ["H001(静态锚点接口)"], "status": "active"},
     {"id": "H005", "parent": null, "inspired_by": ["A2+A6合并(12目录)", "P046_MemGPT", "P024_VideoTapestry"], "status": "active"},
-    {"id": "H010", "parent": null, "inspired_by": ["13-04(Codex)", "P023_ReflectWorldMM"], "status": "active"}
+    {"id": "H010", "parent": null, "inspired_by": ["13-04(Codex)", "P023_ReflectWorldMM"], "status": "active"},
+    {"id": "H015", "parent": "audit-core-finding", "inspired_by": ["LOCAL_PROJECT_AUDIT(记忆99%是向量)"], "status": "active"}
   ],
   "branches": [],
-  "derived_ideas": []
+  "derived_ideas": [
+    {"id": "H015", "parent": "audit-core-finding", "trigger": "审计发现记忆99.3%被3072维向量占据", "first_result": "PCA 512维保留96.4%方差", "date": "2026-12-08"}
+  ]
 }

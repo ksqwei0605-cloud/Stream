@@ -15,6 +15,7 @@
     {"id": "H011", "source_id": "I11", "name": "多轮指代与出处", "category": "状态/交互", "one_liner": "继承有出处的指代，不继承上一轮猜测", "data": "Streaming SQA + MCU 对照", "difficulty": "中", "duration": "2-3天", "priority": "P1", "tier": 2, "status": "UNSTARTED", "parent": null},
     {"id": "H012", "source_id": "I12", "name": "主动提醒时机", "category": "状态/交互", "one_liner": "相同误报率下，双阈值是否更早正确响应", "data": "Streaming PO + OVO Forward", "difficulty": "中", "duration": "2-3天", "priority": "P1", "tier": 2, "status": "UNSTARTED", "parent": null},
     {"id": "H013", "source_id": "I13", "name": "预算分配三本账", "category": "系统/预算", "one_liner": "写入/活动/归档/读出四个口袋怎么分；先做 active vs archive", "data": "Streaming + OVO + Video-MME", "difficulty": "中高", "duration": "4-5天", "priority": "P2", "tier": 3, "status": "UNSTARTED", "parent": null},
-    {"id": "H014", "source_id": "I14", "name": "环境声定位同刻画面", "category": "系统/音频", "one_liner": "同一段声音下，声音窗取帧 vs 均匀/视觉语义取帧", "data": "Streaming Omni-Source SD/MA", "difficulty": "高", "duration": "4-5天", "priority": "P3", "tier": 4, "status": "UNSTARTED", "parent": null}
+    {"id": "H014", "source_id": "I14", "name": "环境声定位同刻画面", "category": "系统/音频", "one_liner": "同一段声音下，声音窗取帧 vs 均匀/视觉语义取帧", "data": "Streaming Omni-Source SD/MA", "difficulty": "高", "duration": "4-5天", "priority": "P3", "tier": 4, "status": "UNSTARTED", "parent": null},
+    {"id": "H015", "source_id": null, "name": "向量侧记忆压缩", "category": "写入侧/压缩(衍生)", "one_liner": "3072维记忆向量 PCA降维+量化 6-12倍压缩，验证检索质量", "data": "本地 memory_graphs/robot_fixed + 62题开发集", "difficulty": "中", "duration": "2-3天", "priority": "P0", "tier": 1, "status": "RUNNING", "parent": "audit-core-finding"}
   ]
 }
