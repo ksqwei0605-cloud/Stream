@@ -6,18 +6,21 @@
 H1 假设：时间新颖度（变化优先）应优于均匀采样——变化帧承载更多证据。
 
 ## B. 实际发生了什么
-| 策略 | acc (n=40) |
+
+**确定结论（n=250, dev 50 视频, Qwen3-VL-8B, 配对 bootstrap）**：
+| 策略 | acc (n=250) |
 |---|---|
-| uniform | 82.5% |
-| diff | 80.0% |
-| random | 80.0% |
-| recent | 77.5% |
+| uniform | 74.0% |
+| random | 74.0% |
+| recent | 73.2% |
+| diff | 70.8% |
+| semantic | 67.2% |
 
-diff ≈ random，uniform 名义最高但差异在噪声内（±2 题，无统计显著）；唯一较稳的信号是 **recent 最差**。
+配对差（uniform 为基准）：recent +0.8(不显著)、diff +3.2(不显著,CI[-1.2,7.6])、random 0.0、**semantic +6.8(显著,CI[+2.0,+11.6])**。
 
-**补充（semantic 臂，n=16, dev 划分）**：semantic 81.25% ≈ uniform 81.25%。三个 query-independent 信号（变化/语义/覆盖）在帧级**均不赢** uniform，帧级负结果完整。
+**核心负结果**：query-independent 语义选帧（SAVEMem 风格固定问题库）**显著劣于 uniform 6.8 分**；时间新颖度(diff)非显著劣化 3.2 分；random ≈ uniform。**时间覆盖是最强简单基线，任何"偏向某类帧"的 query-independent 信号都有害。**
 
-**patch 级可行性（2026-12-08）**：视觉塔可访问 `model.model.visual`（patch_embed/blocks），可提取 patch 特征算三信号；re-injection 需自定义 forward。
+（早期 n=40 smoke 方向与此一致；patch 级可行性：视觉塔 `model.model.visual` 可访问，re-injection 需自定义 forward。）
 
 ## C. 为什么
 - StreamingBench 是「伪流式」：查询点是离散的，前缀内均匀覆盖已足够；帧级「变化」不带来额外证据。
@@ -45,4 +48,4 @@ H2（语义分对具体属性/动作/读字题有帮助）在**帧级**是否成
 暂无。
 
 ## J. Chief Scientist 决策
-**继续**：实现 semantic 帧级臂验证 H2；并行评估 patch 级 token 选择可行性。若帧级 semantic 也 ≈ uniform，H001 帧级阶段收敛为负结果「帧级 uniform 已够」，主攻 patch 级/向量侧。
+**帧级阶段收敛为确定负结果**：「query-independent 帧选择不如 uniform 时间覆盖」（semantic 显著差 6.8 分）。H001 不再在帧级继续；主攻 **patch 级 token 选择**（V2a 信号诊断 → V2b 自定义 forward re-injection），因为帧级无信号而审计表明真正瓶颈在向量/patch 级。同时可并行启动 I10/I05。

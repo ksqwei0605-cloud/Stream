@@ -46,6 +46,22 @@
       "server": "autodl-container-es9uv7q8f0-03815335",
       "code_commit": "81c96c9",
       "log_path": "runs/h001_v1_e001_40q.log"
+    },
+    {
+      "run_id": "H001-V1-E003-R01",
+      "idea": "H001",
+      "variant": "V1(帧级, 确定结论)",
+      "type": "exploration",
+      "description": "五策略帧级对比 dev 250题/50视频, Qwen3-VL-8B 主 reader",
+      "status": "DONE",
+      "date": "2026-12-08",
+      "config": {"model": "Qwen3-VL-8B-Instruct", "semantic_model": "Qwen3-VL-Embedding-2B", "pool_frames": 32, "keep_frames": 16, "max_samples": 300, "max_videos": 50, "split": "dev"},
+      "result": {"uniform": 0.740, "random": 0.740, "recent": 0.732, "diff": 0.708, "semantic": 0.672},
+      "paired_vs_uniform_CI": {"recent": [-0.036, 0.052], "diff": [-0.012, 0.076], "random": [-0.036, 0.036], "semantic": [0.020, 0.116]},
+      "notes": "确定负结果：query-independent 语义选帧显著劣于 uniform 6.8分(CI[+2.0,+11.6])；diff 非显著劣化3.2分。时间覆盖是最强基线。见 V1_REFLECTION.md。",
+      "server": "autodl-container-es9uv7q8f0-03815335",
+      "code_commit": "dea5cf5",
+      "log_path": "runs/h001_v1_e003_dev50_8b.log"
     }
   ]
 }
