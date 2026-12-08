@@ -5,6 +5,7 @@
 ## 启动必读（按顺序）
 
 0. **`RESEARCH_PROTOCOL_V2.md`** — ⚠️ 强制执行协议（2026-12-08 纠偏），高于本文件。所有 Agent 必须先读。
+0.5 **`SUPERVISION_INTEGRATION_PROTOCOL.md`** — 独立监察协议：每 30 分钟(北京 07-24)读 `supervision/` 并逐项回应；不得修改/覆盖二代报告；维护 `lab_state/SUPERVISOR_FEEDBACK_STATUS.json`。
 1. **`LAB_CHARTER.md`** — 最高科研宪章（角色/授权/循环/审查/诚信，全部准则）。
 2. **`lab_state/LAB_STATUS.json`** — 当前科研阶段与全局状态（机器可读）。
 3. **`lab_state/TASK_QUEUE.json`** — 当前任务队列与依赖/租约。
