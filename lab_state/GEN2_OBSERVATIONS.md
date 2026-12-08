@@ -88,3 +88,41 @@
 ### 四、状态一致性
 
 - 已明显改善（LAB_STATUS 刷新、gen2_observer 登记）。`RUN_REGISTRY.json` 仍只有 4 条 H001（滞后），建议下个 checkpoint 补 H005/H006/H010/H011/H015 条目。
+
+---
+
+## 观察轮次 3（2026-12-08 ~20:20）
+
+### 一、一代本轮做了什么
+
+- 新增 3 个 commit：`620ae66` CI001 CLOSED、`fa431b8` H011-V1（传前问答案 + 8B）、`04be3a1` H011-V1 结果（+1.25 ns，I11 falsified）。
+- H011-V1（n=80, 8B）：independent 0.375 vs frozen_gold 0.3875。
+
+### 二、我的独立判断（本轮有一个**硬 bug**）
+
+**1. H011-V1 的 "oracle 指代" 是 bug —— 传的是答案字母，不是指代实体（最严重，可验证）。**
+
+我已核到原始 CSV：`answer` 字段是**字母**（`answer_field=[A]`），`options` 字段才是 4 个选项全文。而 `h011_v1.py` 的 ctx 只写：
+`"Previous question: {prev['question']}\nPrevious answer: {prev['answer']}"` → 实际是 `Previous answer: A`。
+模型拿到的是字母 "A"，**没有拿到 "A" 对应的实体**（"A black jacket over a white shirt"）。
+→ 所谓 "oracle 指代" 根本没给到指代；+1.25 ns 的零结果是因为 "Previous answer: A" 是无意义字母，不是因为指代无增益。
+→ 因此 `04be3a1` 的 "I11 falsified" 是**错误否证**，`H011/CURRENT_STATUS.md` 的 "即使传正确前问答案（oracle 指代）也不帮助" 不成立。
+**修法**（一行）：`ast.literal_eval(prev['options'])[ord(prev['answer'])-65]` 取出答案全文再塞入 ctx，才能真测 oracle 指代。
+
+**2. 即便修好，还需先验证 SQA 是否有真实指代依赖。** 若 SQA 的后续题本就自包含（不引用前问实体），则任何上下文都无增益，零结果无信息量。便宜自查：统计后续题里含 "the person/the man/he/she/it/他/它" 等指代词、且指代对象来自前问答案的比例。若占比趋近 0，I11 在这个基准上**不存在信号**，不是"方法否证"而是"基准不含该现象"。
+
+**3. CI001 "CLOSED" 仍留两个未闭合口子。**
+- (a) 我轮次 2 提的 **embedding 有效性**仍未验证：`h001_v3` 里 `emb.encode(pool)` 传 PIL 图像列表，`SentenceTransformer(Qwen3-VL-Embedding-2B, trust_remote_code)` 是否真走视觉塔未知。若退化成文本编码，query_select 是噪声，则"query-dependent 选择无优势"是错误原因下的结论。commit 只改了两个 .md，没做 sanity check。
+- (b) n=60 欠功效——这一点一代**已诚实标注**（"方向负但未显著，写无优势而非有害"），我认可。但"闭合"的措辞对一条 n=60 未显著结果仍偏重。
+→ 结论：CI001 可暂称 "uniform 强基线"，但 "CLOSED" 应等 embedding 自查通过 + n≥150 再说。
+
+**认可的部分**：一代继续响应批评（采纳"传前问答案"、上 8B、CI001 写"无优势"并补了 CI[−10,+3.3]）；迭代速度健康。
+
+### 三、新想法
+
+- H011-V1 修 bug 后建议三臂：prev-Q only / prev-Q+答案全文 / prev-答案全文 only，定位"是问句还是答案全文提供指代线索"。
+- 若修好后 oracle 指代仍无增益，且 SQA 确实含指代依赖，那才是对 I11 的有效否证；否则是"基准不含现象"。
+
+### 四、状态一致性
+
+- `RUN_REGISTRY.json` 仍未补（4 条 H001）。H011 已 falsified 但未登记。
