@@ -58,7 +58,7 @@ class Qwen3VLRunner:
 
     def answer_mcq(self, question_id: str, question: str, options: list[str],
                    frames: list[Image.Image], max_new_tokens: int = 32,
-                   context_text: str | None = None) -> MCQResult:
+                   context_text: str | None = None, temperature: float | None = None) -> MCQResult:
         prompt = self._build_prompt(question, options)
         if context_text:
             prompt = f"Context:\n{context_text}\n\n{prompt}"
@@ -73,8 +73,11 @@ class Qwen3VLRunner:
         inputs = self.processor(text=[text], images=[frames], return_tensors="pt")
         inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
 
+        gen_kwargs = {"max_new_tokens": max_new_tokens, "do_sample": temperature is not None}
+        if temperature is not None:
+            gen_kwargs["temperature"] = temperature
         with torch.inference_mode():
-            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+            out = self.model.generate(**inputs, **gen_kwargs)
 
         # 去掉 prompt 部分，只取生成 token
         gen_ids = out[:, inputs["input_ids"].shape[1]:]
