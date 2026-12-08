@@ -4,10 +4,19 @@
 
 ## 启动必读（按顺序）
 
+0. **`RESEARCH_PROTOCOL_V2.md`** — ⚠️ 强制执行协议（2026-12-08 纠偏），高于本文件。所有 Agent 必须先读。
 1. **`LAB_CHARTER.md`** — 最高科研宪章（角色/授权/循环/审查/诚信，全部准则）。
 2. **`lab_state/LAB_STATUS.json`** — 当前科研阶段与全局状态（机器可读）。
 3. **`lab_state/TASK_QUEUE.json`** — 当前任务队列与依赖/租约。
 4. **`lab_state/HANDOFF.md`** — 最新交接指南（新会话无损接管的入口）。
+
+## 强制纪律（RESEARCH_PROTOCOL_V2 摘要）
+
+- **每个 Idea 必须 V0 + V1-V5 五轮实质迭代**，每轮 8 项证据；不得 V0 单次就下结论。
+- **必须真实调用子 Agent**（创新/工程/实验/评估/审稿），不得单上下文角色扮演；调用记录写入 `lab_state/AGENT_EXECUTION_LEDGER.jsonl`。
+- **撤销「Uniform 最强」过度结论**，降级为「已测配置下表现较强」；建立 Why-Uniform-Works 专项。
+- **不得为找正结果制造偏差**；负结果完全可接受。
+- 迭代矩阵见 `lab_state/IDEA_ITERATION_MATRIX.json`。
 
 ## 核心事实
 
