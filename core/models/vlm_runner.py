@@ -57,8 +57,11 @@ class Qwen3VLRunner:
         return MCQ_PROMPT_TEMPLATE.format(question=question, options=opts)
 
     def answer_mcq(self, question_id: str, question: str, options: list[str],
-                   frames: list[Image.Image], max_new_tokens: int = 32) -> MCQResult:
+                   frames: list[Image.Image], max_new_tokens: int = 32,
+                   context_text: str | None = None) -> MCQResult:
         prompt = self._build_prompt(question, options)
+        if context_text:
+            prompt = f"Context:\n{context_text}\n\n{prompt}"
         # Qwen3-VL chat 模板：一条 user 消息，多张图 + 文本
         content: list[dict[str, Any]] = []
         for img in frames:
@@ -84,3 +87,19 @@ class Qwen3VLRunner:
     def _parse_letter(text: str) -> str:
         m = re.search(r"\b([A-D])\b", text.upper())
         return m.group(1) if m else ""
+
+    def answer_mcq_text(self, question_id: str, question: str, options: list[str],
+                        context_text: str, max_new_tokens: int = 32) -> MCQResult:
+        """文本上下文的 MCQ 答题（无图像），用于 I05 的「字幕粗答」臂。"""
+        prompt = self._build_prompt(question, options)
+        full = f"Context:\n{context_text}\n\n{prompt}"
+        messages = [{"role": "user", "content": [{"type": "text", "text": full}]}]
+        text = self.processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        inputs = self.processor(text=[text], return_tensors="pt")
+        inputs = {k: v.to(self.model.device) for k, v in inputs.items()}
+        with torch.inference_mode():
+            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+        gen_ids = out[:, inputs["input_ids"].shape[1]:]
+        raw = self.processor.batch_decode(gen_ids, skip_special_tokens=True)[0].strip()
+        pred = self._parse_letter(raw)
+        return MCQResult(question_id=question_id, pred=pred, raw=raw, tokens=gen_ids.shape[1], ok=True)
