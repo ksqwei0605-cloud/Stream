@@ -1,46 +1,43 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07",
-  "phase": "BOOTSTRAP",
+  "updated_at": "2026-12-08",
+  "phase": "EXPLORING",
   "project": "M3Agent-Research-Lab (PROJECT PROMETHEUS)",
   "core_question": "写入时看不到未来查询、存储受限的流式环境中，如何保留支持未来跨事件/跨实体/跨模态推理的证据？",
   "counts": {
     "initial_ideas": 14,
-    "derived_ideas": 0,
-    "completed_exploration": 0,
+    "derived_ideas": 1,
+    "completed_exploration": 3,
     "in_progress": 0,
-    "unstarted": 14
+    "unstarted": 11
   },
-  "priority_tier": {
-    "tier1_first": ["H001", "H010", "H005"],
-    "tier2": ["H002", "H006", "H011", "H012"],
-    "tier3": ["H003", "H004", "H007", "H009", "H013"],
-    "tier4_conditional": ["H008", "H014"]
+  "idea_status": {
+    "H001": "EXPLORATION_COMPLETED (帧级负结果 + patch诊断)",
+    "H015": "EXPLORATION_COMPLETED (量化免费 2.22x/4x，正结果)",
+    "H005": "FALSIFIED (规则门控无法击败固定深度)",
+    "H010": "BLOCKED (MCU/ACU 视频缺失，仅 CT 子集可用)",
+    "H002/H006/H011/H012": "UNSTARTED",
+    "H003/H004/H007/H009/H013": "UNSTARTED",
+    "H008/H014": "UNSTARTED (有条件)"
   },
   "active_experiments": [],
   "remote_jobs": {
-    "model_download": "下载脚本 /root/autodl-tmp/models/download_models.sh 顺序下载中（35B-A3B 进行中，大模型 32B/30B/27B 排队）",
-    "bandwidth_note": "服务器出口带宽约 9-10 MB/s 封顶，换源不加速"
+    "note": "无运行中实验；模型全部下载完成；GPU 空闲"
   },
-  "last_checkpoint": null,
   "key_findings": [
-    "记忆预算 99.3% 被 3072 维 float64 向量占据（49.18MB/49.54MB），节点数不是有效容量指标",
-    "在线前缀按 node_id 截断（非因果），存在未来信息泄漏与假性遗忘两个方向缺陷",
-    "voice/img 节点无时间戳；实体等价硬并查集不可撤销",
-    "图 vs 字幕(43.5% vs 69.4%)不是压缩对照，是两个信息系统对照"
+    "H001: 帧级 query-independent 选择有害（语义 -6.8分显著）；patch 级信号 informative 非冗余",
+    "H015: float32 量化 2.22x 无损、float16 约4x近无损（正结果，可落地）",
+    "H005: 规则门控(题型/自一致性)无法同预算击败固定深度；模型低帧下自信地错",
+    "审计: 记忆99.3%是3072维向量；在线前缀node_id截断泄漏"
   ],
   "main_blockers": [
-    "原始视频在本地不可用（需用服务器三套基准数据重新获取视频/音频）",
-    "服务器带宽 9MB/s，大模型下载需约 11 小时",
-    "GitHub CLI(gh) 未安装，需处理认证后创建 private 仓库"
+    "I10/H005 MCU/ACU 视频缺失（下载包口径问题）",
+    "H015 端到端 QA 需原 embedding API（不可复现）"
   ],
   "next_batch": [
-    "初始化 .claude/agents 角色定义",
-    "盘点服务器 Python/CUDA/框架环境，写 RESOURCE_REGISTRY",
-    "读 I10/I05 详细规格，制定 H001 首批实验方案",
-    "处理 GitHub 认证并创建 private 仓库",
-    "建立探索集/开发集/封存测试集划分"
+    "I06 字幕+视觉双通道定位（Video-MME 字幕子集 + StreamingBench Omni）",
+    "或 H001 patch 级 token 选择（回到'固定预算下最大化信息'）"
   ],
-  "github_sync": "未初始化（gh 未安装，待处理认证）",
+  "github_sync": "已同步 (Stream 仓库, main 分支)",
   "full_eval_authorized": false
 }
