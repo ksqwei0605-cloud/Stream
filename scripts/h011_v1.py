@@ -85,7 +85,9 @@ def main():
         r1 = runner.answer_mcq(cur["question_id"], cur["question"], opts, frames)
         res["independent"].append({"pred": r1.pred, "gold": cur["answer"], "correct": mcq_eval.exact_match(r1.pred, cur["answer"])})
 
-        ctx = f"Previous question: {prev['question']}\nPrevious answer: {prev['answer']}"
+        import ast
+        prev_answer_text = ast.literal_eval(prev["options"])[ord(prev["answer"]) - 65]
+        ctx = f"Previous question: {prev['question']}\nPrevious answer: {prev_answer_text}"
         r2 = runner.answer_mcq(cur["question_id"], cur["question"], opts, frames, context_text=ctx)
         res["frozen_gold"].append({"pred": r2.pred, "gold": cur["answer"], "correct": mcq_eval.exact_match(r2.pred, cur["answer"])})
 

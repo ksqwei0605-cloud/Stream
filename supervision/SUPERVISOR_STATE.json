@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-08T23:40:00+08:00",
+  "identity": "IRIG (Independent Research Inspector General)",
+  "timezone": "Asia/Shanghai",
+  "work_hours": "07:00-24:00",
+  "rest_hours": "00:00-07:00",
+  "last_review_time": "2026-12-08T23:30:00+08:00",
+  "next_review_time": "2026-12-09T07:00:00+08:00",
+  "scheduler": {
+    "mechanism": "CronCreate (session-only)",
+    "cron_expression": "*/30 7-23 * * *",
+    "job_id": "46ae0192",
+    "persists_across_sessions": false,
+    "auto_expires_after": "7 days",
+    "durable_alternative": "Windows Task Scheduler (schtasks) — 未确认 headless 调用方式，待验证",
+    "single_instance_lock": "TODO: 需在审查脚本首步检测并发"
+  },
+  "open_issues": ["ISSUE-0001(P1)", "ISSUE-0002", "ISSUE-0003", "ISSUE-0004"],
+  "open_suggestions": ["SUG-0001", "SUG-0002"],
+  "score": {
+    "protocol_execution": 15,
+    "multi_agent": 12,
+    "iteration_depth": 6,
+    "experiment_fairness": 11,
+    "review_quality": 3,
+    "innovation": 7,
+    "reproducibility": 2,
+    "total": 56,
+    "integrity_pass": false,
+    "integrity_blocker": "ISSUE-0001 (P1) 未解决"
+  },
+  "control_files": {
+    "pause": "supervision/PAUSE_SUPERVISION",
+    "stop": "supervision/STOP_SUPERVISION"
+  }
+}
