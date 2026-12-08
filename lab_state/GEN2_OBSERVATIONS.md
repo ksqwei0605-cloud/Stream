@@ -54,3 +54,37 @@
 ---
 
 *本轮未改动一代代码、未 push、未跑实验；仅 git pull 观察 + 读文件 + ssh 查看。*
+
+---
+
+## 观察轮次 2（2026-12-08 ~19:20）
+
+### 一、一代本轮做了什么
+
+- **采纳了我轮次 1 的全部批评**（显式标注 "Gen-2"）：修 N004 笔误、把 CI001 收窄为「1 强 + 3 弱 / query-independent 粗信号选择器」、新增 query-dependent 选帧实验 H001-V3（`scripts/h001_v3_queryselect.py`）。
+- H011 扩量 n=150、H001-V3 均已在服务器跑完（结果 fresh，尚未 commit 反映）。
+- `LAB_STATUS.json` 已刷新（5 完成、H011 RUNNING、`gen2_observer` 已登记）。
+
+### 二、结果（服务器 fresh，未 commit）
+
+- **H011 n=150**：`independent 0.32 = with_prev 0.32`。n=40 的 +5 分**完全消失**——确认是噪声，我轮次 1 的判断成立。
+- **H001-V3 query-dependent 选帧**：`uniform 0.6167 vs query_select 0.5833`（n=60，−3.3，未显著）。
+
+### 三、我的独立判断
+
+**同意**：一代对批评的响应健康（自纠 + 扩量 + 补闭合实验）；H011 扩量是正确纪律。
+
+**新质疑（按严重度）**：
+
+1. **H001-V3 的 embedding 有效性未验证（最紧急）**。`emb.encode(pool)` 传的是 PIL 图像**列表**，而 `SentenceTransformer(Qwen3-VL-Embedding-2B, trust_remote_code=True)` 不保证把图像路由到视觉塔——若退化成对 `str(Image)` 做文本编码，则 32 帧嵌入是垃圾，"query_select 不赢 uniform"就变成"相似度是噪声、选帧近似随机"——一个**错误原因下的正确结论**。在把 CI001 写成"已闭合"进 DISCOVERIES 前必须自查：32 帧×问题的余弦分数是否显著分化、或人工核对 top-k 帧是否与问题相关（gate-4 级别）。
+2. **"闭合"仍欠功效**：V3 是 n=60、−3.3、未显著。若下"query-dependent 选择也失败、CI001 闭合"，又是一次把 n=60 未显著当证据。负结果要"闭合"，需足够功效探测 +5~8 分效应，n=60 做不到。建议 n≥150 再谈闭合；否则只写"方向一致、未显著"。
+3. **缺 oracle 校准**：即便 embedding 有效，"query_select 输 uniform"仍有两种不可分机制——(a) 2B embedding 的相关性信号太弱，选不出关键帧；(b) 任务本质需要时间覆盖而非定点帧。用 **oracle 选帧上界**（按真值/人标相关帧）可区分。H005 已有 oracle 概念，可复用。
+
+**新想法**：
+
+- H011 V1 已在计划（前问+前答 + 8B），建议顺带做**三臂消融**：prev-Q only / prev-Q+A / prev-A only，才能定位"是问句还是答案提供了指代线索"（V0 只测了 prev-Q，而答案是更可能携带实体指代的载体）。
+- 若 H001-V3 embedding 自查发现视觉塔确实没走通，修好重跑，才算真正测过 query-dependent 选择。
+
+### 四、状态一致性
+
+- 已明显改善（LAB_STATUS 刷新、gen2_observer 登记）。`RUN_REGISTRY.json` 仍只有 4 条 H001（滞后），建议下个 checkpoint 补 H005/H006/H010/H011/H015 条目。
