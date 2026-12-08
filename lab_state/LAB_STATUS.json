@@ -7,37 +7,37 @@
   "counts": {
     "initial_ideas": 14,
     "derived_ideas": 1,
-    "completed_exploration": 3,
-    "in_progress": 0,
-    "unstarted": 11
+    "completed_exploration": 5,
+    "in_progress": 1,
+    "unstarted": 8
   },
   "idea_status": {
-    "H001": "EXPLORATION_COMPLETED (帧级负结果 + patch诊断)",
+    "H001": "EXPLORATION_COMPLETED (帧级负结果 + 分辨率 + patch诊断; V3 query-select 运行中)",
     "H015": "EXPLORATION_COMPLETED (量化免费 2.22x/4x，正结果)",
     "H005": "FALSIFIED (规则门控无法击败固定深度)",
-    "H010": "BLOCKED (MCU/ACU 视频缺失，仅 CT 子集可用)",
-    "H002/H006/H011/H012": "UNSTARTED",
-    "H003/H004/H007/H009/H013": "UNSTARTED",
-    "H008/H014": "UNSTARTED (有条件)"
+    "H006": "FALSIFIED (字幕定位不如均匀)",
+    "H010": "FALSIFIED (端点组合不如均匀) + BLOCKED (MCU/ACU 视频缺失)",
+    "H011": "RUNNING (V0 弱正 +5 不显著，扩量中)",
+    "H002/H003/H004/H007/H008/H009/H012/H013/H014": "UNSTARTED"
   },
-  "active_experiments": [],
-  "remote_jobs": {
-    "note": "无运行中实验；模型全部下载完成；GPU 空闲"
-  },
+  "active_experiments": ["H001-V3 query-dependent 选帧 (tmux h001v3)", "H011 扩量 n=150 (tmux h011scale)"],
+  "remote_jobs": {"note": "模型全部下载完成；GPU 空闲可复用"},
   "key_findings": [
-    "H001: 帧级 query-independent 选择有害（语义 -6.8分显著）；patch 级信号 informative 非冗余",
-    "H015: float32 量化 2.22x 无损、float16 约4x近无损（正结果，可落地）",
-    "H005: 规则门控(题型/自一致性)无法同预算击败固定深度；模型低帧下自信地错",
-    "审计: 记忆99.3%是3072维向量；在线前缀node_id截断泄漏"
+    "CI001 元发现(收窄): query-independent 粗信号选择器无法击败 uniform；query-dependent 选择尚未测",
+    "H015: float32 量化 2.22x 无损、float16 约4x近无损(正结果)",
+    "H001 空间: 分辨率 256<512≈768 单调, 512 甜点",
+    "审计: 记忆99.3%是3072维向量; 在线前缀node_id截断泄漏"
   ],
   "main_blockers": [
-    "I10/H005 MCU/ACU 视频缺失（下载包口径问题）",
-    "H015 端到端 QA 需原 embedding API（不可复现）"
+    "I10/H005 MCU/ACU 视频缺失(下载包口径)",
+    "H015 端到端 QA 需原 embedding API"
   ],
   "next_batch": [
-    "I06 字幕+视觉双通道定位（Video-MME 字幕子集 + StreamingBench Omni）",
-    "或 H001 patch 级 token 选择（回到'固定预算下最大化信息'）"
+    "收集 H001-V3 query-select 结果(闭合 CI001)",
+    "H011 V1: 前问+前答(自回归) + 8B reader",
+    "I12/I13 或 H001 patch 级"
   ],
-  "github_sync": "已同步 (Stream 仓库, main 分支)",
+  "gen2_observer": "已启动(独立批判, 每小时汇报, 见 lab_state/GEN2_OBSERVATIONS.md)",
+  "github_sync": "已同步 (Stream 仓库 main)",
   "full_eval_authorized": false
 }
