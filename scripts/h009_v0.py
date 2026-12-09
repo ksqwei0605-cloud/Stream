@@ -84,11 +84,11 @@ def main():
     print(f"[h009-v0] {len(subset)} 题", flush=True)
 
     def asr_transcribe(wav):
-        import torchaudio
-        wf, sr = torchaudio.load(wav)
-        if sr != 16000:
-            wf = torchaudio.functional.resample(wf, sr, 16000)
-        inputs = asr_proc(wf.squeeze(0).numpy(), sampling_rate=16000, return_tensors="pt").to("cuda")
+        import soundfile as sf
+        audio_data, sr = sf.read(wav, dtype="float32")
+        if audio_data.ndim > 1:
+            audio_data = audio_data.mean(axis=1)
+        inputs = asr_proc(audio_data, sampling_rate=sr, return_tensors="pt").to("cuda")
         with torch.no_grad():
             ids = asr_model.generate(**inputs, max_new_tokens=256)
         return asr_proc.batch_decode(ids, skip_special_tokens=True)[0].strip()
