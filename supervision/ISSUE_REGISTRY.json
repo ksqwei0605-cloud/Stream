@@ -9,7 +9,7 @@
       "idea": "H008",
       "experiment": "T-H008-V0-REVIEW",
       "title": "「独立审稿人」披露不清——已澄清(子Agent写文件后摘要回传402)，独立性 UNVERIFIED",
-      "evidence": "账本改 partial_success + review_result 改「审查报告已由子Agent独立写入，仅摘要回传402失败」；V0_REVIEW.md 加来源声明；H008 status 措辞改。但 V0_REVIEW.md 首次 mtime 10:04 vs 账本 end_time 00:10 相差10h，未解释。",
+      "evidence": "账本改 partial_success + review_result 改「审查报告已由子Agent独立写入，仅摘要回传402失败」；V0_REVIEW.md 加来源声明；H008 status 措辞改。时间线疑点已解决：一代承认 00:05/00:10 是事后估算笔误，账本已校正为 10:00/10:04，与文件 mtime 10:04 一致。",
       "violation": "披露不严谨(已修)；独立性无法独立证实。",
       "impact": "「多 Agent 真实性」审稿人维度以 UNVERIFIED 记录，待下次成功子Agent审查坐实。",
       "fix": "已修披露；补时间线说明；下次 reviewer 调用确保完整落盘+摘要回传成功。",
