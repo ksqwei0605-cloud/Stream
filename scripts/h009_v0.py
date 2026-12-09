@@ -75,15 +75,21 @@ def main():
         args.omni, torch_dtype=torch.bfloat16, device_map="auto", trust_remote_code=True, use_kernels=False)
     model.eval()
     print("[h009-v0] 加载 ASR", flush=True)
-    asr_proc = AutoProcessor.from_pretrained(args.asr, trust_remote_code=True)
-    asr_model = AutoModelForSpeechSeq2Seq.from_pretrained(args.asr, torch_dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True, use_kernels=False)
-    asr_model.eval()
+    try:
+        asr_proc = AutoProcessor.from_pretrained(args.asr, trust_remote_code=True)
+        asr_model = AutoModelForSpeechSeq2Seq.from_pretrained(args.asr, torch_dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True, use_kernels=False)
+        asr_model.eval()
+    except Exception as e:
+        print(f"[h009-v0] ASR加载失败(transformers 4.57 不支持 qwen3_asr)，T臂降级为空: {type(e).__name__}", flush=True)
+        asr_proc = asr_model = None
 
     rows = list(csv.DictReader(open(OMNI_CSV, encoding="utf-8")))
     subset = rows[: args.max_samples]
     print(f"[h009-v0] {len(subset)} 题", flush=True)
 
     def asr_transcribe(wav):
+        if asr_model is None:
+            return ""
         import soundfile as sf
         audio_data, sr = sf.read(wav, dtype="float32")
         if audio_data.ndim > 1:
