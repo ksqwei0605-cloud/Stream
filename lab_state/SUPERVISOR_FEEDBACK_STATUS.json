@@ -4,7 +4,7 @@
   "protocol": "SUPERVISION_INTEGRATION_PROTOCOL",
   "last_read_time": "2026-12-09T10:40:00+08:00",
   "last_response_time": "2026-12-09T10:40:00+08:00",
-  "last_processed_review_id": "AUDIT-20261209-1030",
+  "last_processed_review_id": "AUDIT-20261209-0700 (补回应)",
   "unprocessed_review_ids": [],
   "adopted_count": 8,
   "rejected_count": 0,
@@ -28,5 +28,5 @@
     "SUG-0004": "SQA 后续题 80% 含指代依赖"
   },
   "current_disputes": [],
-  "note": "第二轮审查 AUDIT-20261209-1030：首审4 issue全关、科研完整性首次通过(72分)。ISSUE-0005整改中、SUG-0004已算(80%)。"
+  "note": "已补回应 0700 报告（曾漏读，先处理了1030）。首审4 issue全关 + 0700的ISSUE-0001剩余项/SUG-0003/0004 均处理。ISSUE-0005(H008修订)整改中。"
 }
