@@ -47,4 +47,4 @@
 - **事故**：为 I09 音频实验装 torchaudio 时，第一次 `pip install torchaudio`（未 --no-deps、未 pin 版本）把 torch 从 2.8.0+cu128 升级到 2.15.0+cu132，与 torchvision 0.23.0+cu128 不匹配，导致 `torchvision::nms does not exist` + Qwen3-Omni import 失败。
 - **教训**：装 torch 生态包必须 --no-deps + pin 版本（或显式 --index-url 同一 cu 版本）；否则 pip 会静默升级 torch。
 - **修复（部分）**：torchvision 升级到 0.29.2 匹配 torch 2.15，nms 恢复；ASR 改用 soundfile。
-- **残留问题（2026-12-09 后补）**：torch 2.15 下 Qwen3-Omni 报 `Qwen3OmniMoeTalkerConfig has no attribute audio_config`（torch 2.8 时无此问题，见 H009 阻塞）。**根治需把 torch 降回 2.8.0+cu128**：之前 `pip install --no-deps torch==2.8.0+cu128 --index-url cu128` 未生效（torch 仍 2.15），需确认 cu128 索引是否含 2.8.0 wheel 或从官方源精确下载。
+- **残留问题（2026-12-09 后补，最终根因更正）**：`Qwen3OmniMoeTalkerConfig has no attribute audio_config` 的**真正根因不是 torch，而是 transformers 版本冲突**——Qwen3-Omni 模型 config 写 `transformers_version: 4.57.0.dev0`，而服务器装的是 5.26.0；transformers 5.x 改了 Omni config 结构（talker_config 期望有 audio_config）。torch 已降回 2.8.0+cu128 恢复原状，但 audio_config 依旧。**修复方向：降 transformers 到 4.57.x 或用独立 conda 环境装 4.57 跑 Omni（需确认 Qwen3-VL 系列在 4.57 下兼容）**。教训：装新模型先读模型卡的 transformers_version 要求，别假设最新 transformers 兼容。

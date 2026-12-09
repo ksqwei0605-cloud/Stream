@@ -168,7 +168,7 @@
       "v4": "none",
       "v5": "none",
       "agent_calls_before_v2": 0,
-      "review_status": "BLOCKED(需降torch回2.8.0)",
+      "review_status": "BLOCKED(transformers 5.26 vs 4.57 冲突, 非torch)",
       "overclaim": "无",
       "notes": "模态维度，优先。"
     },
