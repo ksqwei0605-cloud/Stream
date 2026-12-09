@@ -46,4 +46,5 @@
 ### D010 — torch/torchvision 版本不匹配（2026-12-09，我引起的 infra 事故）
 - **事故**：为 I09 音频实验装 torchaudio 时，第一次 `pip install torchaudio`（未 --no-deps、未 pin 版本）把 torch 从 2.8.0+cu128 升级到 2.15.0+cu132，与 torchvision 0.23.0+cu128 不匹配，导致 `torchvision::nms does not exist` + Qwen3-Omni import 失败。
 - **教训**：装 torch 生态包必须 --no-deps + pin 版本（或显式 --index-url 同一 cu 版本）；否则 pip 会静默升级 torch。
-- **修复**：升级 torchvision 匹配 torch 2.15（或降级 torch 回 2.8）；ASR 改用 soundfile 替代 torchaudio（避免 torchaudio 版本纠缠）。
+- **修复（部分）**：torchvision 升级到 0.29.2 匹配 torch 2.15，nms 恢复；ASR 改用 soundfile。
+- **残留问题（2026-12-09 后补）**：torch 2.15 下 Qwen3-Omni 报 `Qwen3OmniMoeTalkerConfig has no attribute audio_config`（torch 2.8 时无此问题，见 H009 阻塞）。**根治需把 torch 降回 2.8.0+cu128**：之前 `pip install --no-deps torch==2.8.0+cu128 --index-url cu128` 未生效（torch 仍 2.15），需确认 cu128 索引是否含 2.8.0 wheel 或从官方源精确下载。

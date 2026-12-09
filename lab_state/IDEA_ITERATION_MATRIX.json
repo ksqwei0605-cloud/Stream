@@ -161,14 +161,14 @@
     "H009": {
       "source": "I09",
       "name": "跨模态条件增益",
-      "v0": "none",
+      "v0": "blocked(环境:torch2.15致Omni配置异常)",
       "v1": "none",
       "v2": "none",
       "v3": "none",
       "v4": "none",
       "v5": "none",
       "agent_calls_before_v2": 0,
-      "review_status": "UNSTARTED",
+      "review_status": "BLOCKED(需降torch回2.8.0)",
       "overclaim": "无",
       "notes": "模态维度，优先。"
     },
