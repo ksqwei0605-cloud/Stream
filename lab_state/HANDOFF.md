@@ -1,5 +1,19 @@
 # HANDOFF — 科研交接指南（2026-12-07 引导阶段检查点）
 
+> ⚠️ **本文件已过期（最后更新 12-08 01:05，仍是 bootstrap 状态）。当前真实状态以以下文件为准**（都是最新的）：
+> - `lab_state/IDEA_ITERATION_MATRIX.json` —— 14 个 Idea 的 V0-V5 迭代矩阵（真实进度）
+> - `lab_state/LAB_STATUS.json` —— 全局阶段 + 发现 + 阻塞
+> - `lab_state/DECISION_LOG.md` —— 全部决策（含 D009 纠偏、D010 torch 事故）
+> - `lab_state/SUPERVISOR_FEEDBACK_STATUS.json` —— IRIG 监察状态
+> - `reports/INTERIM_FINDINGS.md` —— 中期发现（V2 修订版）
+>
+> **当前真实状态速览（2026-12-09）**：
+> - 已探索 8 个 Idea（H001/H002/H005/H006/H008/H010/H011/H015），均在 V0/V1 阶段，无 V0-V5 完成；H005/H006/H010 已由独立审稿人降级为「负方向迹象」。
+> - 核心发现：帧选择维度「uniform 强」是 V0 窄结论（非闭合）；H015 量化免费（2.22x/4x）是唯一正结果。
+> - 独立监察（IRIG，`supervision/`）+ 审稿人机制已真实运转（17 份报告回应、审稿人独立性坐实）。
+> - 当前阻塞：I09（跨模态）卡 torch 版本（已降回 2.8.0，正在降 torchvision）；H008 V1 已出「目标定位零增量」。
+> - **新会话恢复第一步**：读 `RESEARCH_PROTOCOL_V2.md` + 上面的 4 个当前状态文件，不要信本文件其余 bootstrap 内容。
+
 > 给一个完全没看过历史对话的新 Chief Scientist：读完本文件 + 指向的局部文件，即可接管实验室。
 
 ## 一、实验室总体目标与授权边界
