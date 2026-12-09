@@ -42,3 +42,8 @@
 - **问题**：此前探索是「单上下文、单次 V0 就下结论」，未真正做到宪章要求的「多 Agent 协作 + V0-V5 五轮迭代 + 独立审查」；「uniform 最强」被过度声称成「元发现闭合」，且被错误泛化到「所有方法不如均匀」。
 - **用户三点决策**：① 全量评测暂不做；② 模型用本地（API 仅 Claude 5.5/Gemini）；③ 剩余 6 个 Idea 全部跑完；要求找「真正有用、和均匀不一样」的正结果。
 - **修正**：① 真正派子 Agent（创新科学家/算法工程师/审稿人）分工；② 每个 Idea 走 V0-V5 实质迭代；③ CI001 降级为「帧选择维度的 V0 初步结论」；④ 优先攻不同维度的 Idea（I08 空间裁剪、I09 跨模态、I14 音频、I04 事件卡）。
+
+### D010 — torch/torchvision 版本不匹配（2026-12-09，我引起的 infra 事故）
+- **事故**：为 I09 音频实验装 torchaudio 时，第一次 `pip install torchaudio`（未 --no-deps、未 pin 版本）把 torch 从 2.8.0+cu128 升级到 2.15.0+cu132，与 torchvision 0.23.0+cu128 不匹配，导致 `torchvision::nms does not exist` + Qwen3-Omni import 失败。
+- **教训**：装 torch 生态包必须 --no-deps + pin 版本（或显式 --index-url 同一 cu 版本）；否则 pip 会静默升级 torch。
+- **修复**：升级 torchvision 匹配 torch 2.15（或降级 torch 回 2.8）；ASR 改用 soundfile 替代 torchaudio（避免 torchaudio 版本纠缠）。
