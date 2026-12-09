@@ -230,6 +230,21 @@
       },
       "status": "DONE",
       "note": "修复后 oracle 传实体全文，仍无增益(-0.7 ns)；但受地板效应影响，不定论否证"
+    },
+    {
+      "run_id": "H008-V1-E002-R01",
+      "idea": "H008",
+      "variant": "V1(中心裁+配对bootstrap)",
+      "type": "exploration",
+      "result": {
+        "full": 0.66,
+        "crop": 0.7,
+        "random": 0.72,
+        "center": 0.7,
+        "center_vs_crop": 0.0
+      },
+      "status": "DONE",
+      "note": "目标定位零增量(center≈crop)；+4~6均不显著，来自分辨率多样性"
     }
   ]
 }
