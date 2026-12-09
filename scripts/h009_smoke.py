@@ -63,6 +63,8 @@ def main():
 
     with torch.inference_mode():
         out = model.generate(**inputs, max_new_tokens=32, do_sample=False)
+    if isinstance(out, tuple):
+        out = out[0]
     gen_ids = out[:, inputs["input_ids"].shape[1]:]
     ans = processor.batch_decode(gen_ids, skip_special_tokens=True)[0].strip()
     print(f"\n[h009-smoke] canary 回答: {ans}", flush=True)
