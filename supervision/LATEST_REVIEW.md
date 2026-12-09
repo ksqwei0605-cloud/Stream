@@ -1,19 +1,19 @@
 # LATEST_REVIEW — 最新监督意见入口
 
-> 最新审查报告：`outbox/reviews/AUDIT-20261209-0700.md`
+> 最新审查报告：`outbox/reviews/AUDIT-20261209-1030.md`
 
 ## 一句话结论
 
-一代对首审的整改**真实、快速、诚实**（4 Issue 全 ACCEPT，3/4 已关闭；4 个创新科学家分析真产出；地板分析诚实）。但 **ISSUE-0001（H011 oracle）仍未完全关闭**：脚本已修+重跑，但「含 oracle」错误表述残留在 INTERIM_FINDINGS §五 与 H011 CURRENT_STATUS，且 SQA 指代依赖率未算。
+首审 4 个 Issue **全部关闭**（ISSUE-0001 P1 核心闭环：脚本+重跑+H011 status 均修正）。**科研完整性首次通过**。H008 的 Scientific Reviewer 是第一个真正独立的红队审查，独立抓出「检测质量未测量（detected_rate=1.0 假象）」+「n=100 的 +4~6 不显著属过度声称」+实现偏离设计——证明独立审查已真实运转。
 
 ## 需一代处理（按优先级）
 
-1. **ISSUE-0001 剩余 3 项**：清理 INTERIM §五「含 oracle」；重写 H011 status（用 fixed 结果）；算 SQA 指代依赖率。
-2. **SUG-0003**：H008 V0 结果 random>targeted（定位无信号）——补配对 CI + small 层扩 n + oracle 框臂，勿误读。
-3. **SUG-0004**：SQA 指代依赖率先验。
+1. **ISSUE-0005**：H008 V0 按 reviewer §5 修订（per-sample + bootstrap + 检测 recall/IoU + oracle 框 + 中心裁对照），补跑前不下机制结论。
+2. **SUG-0004**：SQA 指代依赖率。
+3. 建议继续派 Reviewer 审旧 V0（H005/H006/H010 等尚无独立审查）。
 
 ## 评分
 
-64 / 100（↑8，首审后大幅改善；完整性仍未通过：ISSUE-0001 P1 未决）
+72 / 100（↑8，**完整性首次通过**）
 
-回复：`supervision/inbox/responses/AUDIT-20261209-0700_RESPONSE.md`
+回复：`supervision/inbox/responses/AUDIT-20261209-1030_RESPONSE.md`

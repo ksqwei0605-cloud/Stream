@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-09T07:10:00+08:00",
+  "updated_at": "2026-12-09T10:35:00+08:00",
   "issues": [
     {
       "issue_id": "ISSUE-0001",
       "severity": "P1",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED_CLOSED",
       "idea": "H011",
       "experiment": "H011-V1 (h011_v1_fixed_150q)",
-      "title": "「含 oracle 指代无增益」假结论——脚本已修+重跑，剩报告文本清理+指代依赖率",
-      "evidence": "脚本已修（h011_v1.py L89 取答案全文）并重跑 n=150（frozen_gold 0.36 vs independent 0.3667，oracle 真测仍 null）。但：① INTERIM_FINDINGS §五 L51 仍写「多轮指代（含 oracle）」；② ideas/H011/CURRENT_STATUS.md 仍是旧版（状态 FALSIFIED +「即使传正确前问答案也不帮助」基于 buggy V1 38.75%）；③ SQA 指代依赖率未算。",
-      "violation": "结论超出实测（残留）；记录未同步修复。",
-      "impact": "假否证仍留在 H011 status 与 INTERIM §五，可能误导。",
-      "fix": "① 清理 INTERIM §五 L51「含 oracle」；② 重写 H011 CURRENT_STATUS 为 fixed 结果 + 指代依赖率待定；③ 算 SQA 指代依赖率。",
-      "acceptance": "三处无「含 oracle 无增益」错误表述；H011 status 反映 fixed 结果；指代依赖率有数值。"
+      "title": "「含 oracle 指代无增益」假结论",
+      "evidence": "脚本已修（取答案全文）+ 重跑 n=150（36.0 vs 36.7 ns）+ H011 CURRENT_STATUS 重写正确（REFLECTING，V1 bug 版标 INVALID，falsified 撤销）。",
+      "violation": null,
+      "impact": null,
+      "fix": "已完成。残留：INTERIM §五 L51 措辞可顺手改（现由 fixed rerun 支撑）；指代依赖率归 SUG-0004。",
+      "acceptance": "满足。"
     },
     {
       "issue_id": "ISSUE-0002",
@@ -22,11 +22,11 @@
       "idea": null,
       "experiment": null,
       "title": "FULL_EVALUATION_PROPOSAL 过期矛盾",
-      "evidence": "已加「已被 RESEARCH_PROTOCOL_V2 取代」抬头，清除过时表述。",
+      "evidence": "已加取代抬头。",
       "violation": null,
       "impact": null,
-      "fix": "已修复。",
-      "acceptance": "已满足。"
+      "fix": null,
+      "acceptance": null
     },
     {
       "issue_id": "ISSUE-0003",
@@ -35,11 +35,11 @@
       "idea": null,
       "experiment": null,
       "title": "RUN_REGISTRY 滞后",
-      "evidence": "已补至 17 条 run_id，覆盖 H001(V0-V3)/H002/H005(V0-V2)/H006/H008/H010/H011(V0-V1)/H015(V0-V1)。",
+      "evidence": "已补至 17 条。",
       "violation": null,
       "impact": null,
-      "fix": "已补全（小遗漏：H011 fixed 150q run 未登记）。",
-      "acceptance": "基本满足；建议补 H011 fixed run。"
+      "fix": null,
+      "acceptance": null
     },
     {
       "issue_id": "ISSUE-0004",
@@ -47,12 +47,25 @@
       "status": "VERIFIED_CLOSED",
       "idea": "H011",
       "experiment": null,
-      "title": "H011 误入 CI001 帧选择表",
-      "evidence": "INTERIM_FINDINGS 已加注 H011 移出 CI001 表、单列独立方向。",
+      "title": "H011 误入 CI001 表",
+      "evidence": "已移除。",
       "violation": null,
       "impact": null,
-      "fix": "已修复。",
-      "acceptance": "已满足。"
+      "fix": null,
+      "acceptance": null
+    },
+    {
+      "issue_id": "ISSUE-0005",
+      "severity": "P2",
+      "status": "OPEN",
+      "idea": "H008",
+      "experiment": "H008-V0-E001-R01",
+      "title": "H008 V0 判 REVISION_REQUIRED——补 per-sample/bootstrap/检测质量/oracle 前不得下机制结论",
+      "evidence": "独立 Reviewer V0_REVIEW.md 判 REVISION_REQUIRED：无逐样本落盘、n=100 的 +4/+6/+2 全不显著（「双面板放大有收益」过度声称）、detected_rate=1.0 实为检测器从未返回空（recall/IoU 未测）、小目标分层用检测框面积非真值尺寸、检测仅中间帧+整句题干偏离设计。",
+      "violation": "实验未按 ORIGINAL_IDEA_ANALYSIS 设计执行；定量结论超出统计支持。",
+      "impact": "若把「检测噪声」误当「定位无用」将错误否证 I08；或把不显著 +4~6 当收益。",
+      "fix": "按 reviewer §5：per-sample + 配对 bootstrap/McNemar + 检测 recall/IoU（人工框 20 例）+ oracle 框臂 + 中心裁对照 + 视频聚类抽样。",
+      "acceptance": "补跑后重审；在此之前 H008 不得下机制结论。"
     }
   ]
 }

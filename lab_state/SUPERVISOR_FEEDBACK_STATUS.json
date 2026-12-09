@@ -1,25 +1,32 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T23:50:00+08:00",
+  "updated_at": "2026-12-09T10:40:00+08:00",
   "protocol": "SUPERVISION_INTEGRATION_PROTOCOL",
-  "last_read_time": "2026-12-08T23:45:00+08:00",
-  "last_response_time": "2026-12-08T23:45:00+08:00",
-  "last_processed_review_id": "AUDIT-20261208-2330",
+  "last_read_time": "2026-12-09T10:40:00+08:00",
+  "last_response_time": "2026-12-09T10:40:00+08:00",
+  "last_processed_review_id": "AUDIT-20261209-1030",
   "unprocessed_review_ids": [],
-  "adopted_count": 6,
+  "adopted_count": 8,
   "rejected_count": 0,
   "outstanding_issues": [
-    {"id": "ISSUE-0001", "status": "FIX_IN_PROGRESS", "note": "H011 oracle 传字母 bug 已修脚本，重跑中(h011fix, n=150)"},
-    {"id": "ISSUE-0002", "status": "RESOLVED", "note": "FULL_EVALUATION_PROPOSAL 已加取代抬头"},
-    {"id": "ISSUE-0003", "status": "RESOLVED", "note": "RUN_REGISTRY 已补全全部 run"},
-    {"id": "ISSUE-0004", "status": "RESOLVED", "note": "H011 已移出 CI001 表"}
+    {
+      "id": "ISSUE-0005",
+      "status": "FIX_IN_PROGRESS",
+      "note": "H008 V1 中心裁+配对bootstrap 已启动"
+    }
   ],
-  "resolved_issues": ["ISSUE-0002", "ISSUE-0003", "ISSUE-0004"],
+  "resolved_issues": [
+    "ISSUE-0001",
+    "ISSUE-0002",
+    "ISSUE-0003",
+    "ISSUE-0004"
+  ],
   "evidence_links": {
     "ISSUE-0001": "scripts/h011_v1.py 已修 + 重跑 runs/h011_v1_fixed_150q.json",
     "ISSUE-0003": "lab_state/RUN_REGISTRY.json 17 条 run",
-    "SUG-0001": "knowledge/WHY_UNIFORM_FLOOR_ANALYSIS.md (r=0.55)"
+    "SUG-0001": "knowledge/WHY_UNIFORM_FLOOR_ANALYSIS.md (r=0.55)",
+    "SUG-0004": "SQA 后续题 80% 含指代依赖"
   },
   "current_disputes": [],
-  "note": "4 issue + 2 suggestion 全部 ACCEPT。ISSUE-0001 整改中（重跑），其余已解决。SUG-0001 地板分析已做（r=0.55，假说合理非定论）。"
+  "note": "第二轮审查 AUDIT-20261209-1030：首审4 issue全关、科研完整性首次通过(72分)。ISSUE-0005整改中、SUG-0004已算(80%)。"
 }
