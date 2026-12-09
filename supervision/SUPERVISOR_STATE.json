@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-09T10:35:00+08:00",
+  "updated_at": "2026-12-09T11:10:00+08:00",
   "identity": "IRIG (Independent Research Inspector General)",
   "timezone": "Asia/Shanghai",
   "work_hours": "07:00-24:00",
   "rest_hours": "00:00-07:00",
-  "last_review_time": "2026-12-09T10:30:00+08:00",
-  "next_review_time": "2026-12-09T11:00:00+08:00",
+  "last_review_time": "2026-12-09T11:00:00+08:00",
+  "next_review_time": "2026-12-09T11:30:00+08:00",
   "scheduler": {
     "mechanism": "CronCreate (session-only)",
     "cron_expression": "*/30 7-23 * * *",
@@ -16,18 +16,19 @@
     "durable_alternative": "Windows Task Scheduler (schtasks) — 未确认 headless 调用方式",
     "single_instance_lock": "TODO"
   },
-  "open_issues": ["ISSUE-0005(P2, H008 REVISION_REQUIRED)"],
-  "open_suggestions": ["SUG-0004"],
+  "open_issues": ["ISSUE-0006(P1, 独立审查真实性)", "ISSUE-0005(P2, H008 V1 剩余项)"],
+  "open_suggestions": ["SUG-0004(指代率复算)"],
   "score": {
-    "protocol_execution": 17,
-    "multi_agent": 16,
+    "protocol_execution": 15,
+    "multi_agent": 15,
     "iteration_depth": 7,
-    "experiment_fairness": 12,
-    "review_quality": 8,
+    "experiment_fairness": 13,
+    "review_quality": 3,
     "innovation": 9,
-    "reproducibility": 3,
-    "total": 72,
-    "integrity_pass": true
+    "reproducibility": 4,
+    "total": 66,
+    "integrity_pass": false,
+    "integrity_blocker": "ISSUE-0006 (P1) 独立审查真实性存疑"
   },
   "control_files": {
     "pause": "supervision/PAUSE_SUPERVISION",

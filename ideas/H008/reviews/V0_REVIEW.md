@@ -1,5 +1,6 @@
 # H008 (I08 目标局部裁剪) V0 独立审查报告
 
+> ⚠️ 来源声明：本报告由**独立 Reviewer 子 Agent**（Agent Tool subagent，调用 id a62e07e2d29ff92fe）实际产出并落盘；该子 Agent 在最后向主控回传摘要时因 API 402 失败，但审查报告本体已完整写入本文件。主控仅读取本文件获取结论，未代写。
 > 审查角色：Scientific Reviewer（独立科研红队）｜审查对象：`scripts/h008_v0.py` + `ideas/H008/ORIGINAL_IDEA_ANALYSIS.md` + `lab_state/RUN_REGISTRY.json`（H008-V0-E001-R01）
 > 结果口径：full 66.0 / crop 70.0 / random 72.0（n=100，Video-MME Spatial/Object/Attribute/OCR）
 > 日期：2026-12-09
