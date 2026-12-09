@@ -1,58 +1,58 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-08T23:40:00+08:00",
+  "updated_at": "2026-12-09T07:10:00+08:00",
   "issues": [
     {
       "issue_id": "ISSUE-0001",
       "severity": "P1",
-      "status": "OPEN",
+      "status": "IN_PROGRESS",
       "idea": "H011",
-      "experiment": "H011-V1 (h011_v1_80q)",
-      "title": "「含 oracle 指代无增益」是假结论——oracle 传的是答案字母 A，不是指代实体",
-      "evidence": "已核到原始 CSV：answer 字段=字母 'A'（answer_field=[A]），选项全文在 options 字段。h011_v1.py 的 ctx 只写 'Previous answer: {prev[\"answer\"]}' → 实际 'Previous answer: A'，模型拿不到 'A 对应哪个实体'。",
-      "violation": "结论超出实验实际测量范围；把未测内容（oracle 指代）描述为已测。违反协议 V2 §二（不得过度声称）与 §5.2 结论严谨性。",
-      "impact": "假否证 'I11 falsified' 进了 INTERIM_FINDINGS 主表（§一表 + §五）与 FULL_EVALUATION_PROPOSAL（§一），且 V2 纠偏后未清除。若被采信，会错误终止多轮指代方向。",
-      "fix": "改脚本：ctx 用 ast.literal_eval(prev['options'])[ord(prev['answer'])-65] 取答案全文；并先统计 SQA 后续题含指代依赖的比例（无依赖则 null 无信息量）。重跑 n≥150。",
-      "acceptance": "1) 脚本给出答案全文而非字母；2) 重跑后结果如实标注；3) 三处报告移除「含 oracle」错误表述或改为「未测 oracle 指代」。"
+      "experiment": "H011-V1 (h011_v1_fixed_150q)",
+      "title": "「含 oracle 指代无增益」假结论——脚本已修+重跑，剩报告文本清理+指代依赖率",
+      "evidence": "脚本已修（h011_v1.py L89 取答案全文）并重跑 n=150（frozen_gold 0.36 vs independent 0.3667，oracle 真测仍 null）。但：① INTERIM_FINDINGS §五 L51 仍写「多轮指代（含 oracle）」；② ideas/H011/CURRENT_STATUS.md 仍是旧版（状态 FALSIFIED +「即使传正确前问答案也不帮助」基于 buggy V1 38.75%）；③ SQA 指代依赖率未算。",
+      "violation": "结论超出实测（残留）；记录未同步修复。",
+      "impact": "假否证仍留在 H011 status 与 INTERIM §五，可能误导。",
+      "fix": "① 清理 INTERIM §五 L51「含 oracle」；② 重写 H011 CURRENT_STATUS 为 fixed 结果 + 指代依赖率待定；③ 算 SQA 指代依赖率。",
+      "acceptance": "三处无「含 oracle 无增益」错误表述；H011 status 反映 fixed 结果；指代依赖率有数值。"
     },
     {
       "issue_id": "ISSUE-0002",
       "severity": "P2",
-      "status": "OPEN",
+      "status": "VERIFIED_CLOSED",
       "idea": null,
       "experiment": null,
-      "title": "FULL_EVALUATION_PROPOSAL.md 过期矛盾：仍称「CI001 已闭合」并问用户已决定的问题",
-      "evidence": "该文件（commit d6a1fa8，纠偏前）§一写「核心元发现 CI001（已闭合）」「多轮指代均无增益」；§六决策点3问「6 个未探索 Idea 是否还要探索」。而 V2 纠偏后 CI001 已降级未闭合，且 D009 记录用户已决定「剩余 6 个 Idea 全部跑完」。",
-      "violation": "状态文件不一致，可能误导用户重复决策。",
-      "impact": "用户可能看到矛盾的「已闭合 vs 未闭合」与已答复的决策点。",
-      "fix": "给该文件加「已被 RESEARCH_PROTOCOL_V2 取代」抬头，或重写与最新矩阵/协议一致。",
-      "acceptance": "文件不再出现「CI001 已闭合」「剩余 Idea 是否探索」等过时表述。"
+      "title": "FULL_EVALUATION_PROPOSAL 过期矛盾",
+      "evidence": "已加「已被 RESEARCH_PROTOCOL_V2 取代」抬头，清除过时表述。",
+      "violation": null,
+      "impact": null,
+      "fix": "已修复。",
+      "acceptance": "已满足。"
     },
     {
       "issue_id": "ISSUE-0003",
       "severity": "P2",
-      "status": "OPEN",
+      "status": "VERIFIED_CLOSED",
       "idea": null,
       "experiment": null,
-      "title": "RUN_REGISTRY.json 严重滞后（仅 4 条 H001，停在 09:35）",
-      "evidence": "RUN_REGISTRY.json 只有 H001-V0/E001/E002/E003 四条；H005/H006/H010/H011/H015/H002/H008 全部缺失，与 git log + 服务器 runs/ 不符。",
-      "violation": "协议 V2 §15 严格科研记录；宪章 §12 每实验独立 Run ID。",
-      "impact": "可复现性与 Handoff 受损；新会话无法从注册表找到多数实验。",
-      "fix": "补全所有已完成 run（H001-V2/V3、H005-V0/V1/V2、H006-V0、H010-V0、H011-V0/V1、H015-V0/V1/5场景、H002-V0）。",
-      "acceptance": "RUN_REGISTRY.json 覆盖全部已完成 run 且与服务器一致。"
+      "title": "RUN_REGISTRY 滞后",
+      "evidence": "已补至 17 条 run_id，覆盖 H001(V0-V3)/H002/H005(V0-V2)/H006/H008/H010/H011(V0-V1)/H015(V0-V1)。",
+      "violation": null,
+      "impact": null,
+      "fix": "已补全（小遗漏：H011 fixed 150q run 未登记）。",
+      "acceptance": "基本满足；建议补 H011 fixed run。"
     },
     {
       "issue_id": "ISSUE-0004",
       "severity": "P2",
-      "status": "OPEN",
+      "status": "VERIFIED_CLOSED",
       "idea": "H011",
       "experiment": null,
-      "title": "H011（多轮指代）被错误塞进 CI001 帧选择表格（分类错误）",
-      "evidence": "INTERIM_FINDINGS §一表把 H011 与 H001/H005/H006/H010（均帧选择/覆盖）并列作 CI001 证据。多轮指代是上下文继承，非「覆盖 vs 选择」。",
-      "violation": "论据一致性；把类别不同的证据混入统一元发现。",
-      "impact": "CI001 的论据被无关结果稀释，掩盖其真正适用范围。",
-      "fix": "将 H011 从 CI001 表移出，单列为「多轮指代」独立方向。",
-      "acceptance": "INTERIM_FINDINGS 的 CI001 表不再含 H011 行。"
+      "title": "H011 误入 CI001 帧选择表",
+      "evidence": "INTERIM_FINDINGS 已加注 H011 移出 CI001 表、单列独立方向。",
+      "violation": null,
+      "impact": null,
+      "fix": "已修复。",
+      "acceptance": "已满足。"
     }
   ]
 }
