@@ -139,7 +139,11 @@ def main():
         frames = extract_frames(vpath, t_q, args.num_frames) if vpath else []
         wav = os.path.join(tempfile.mkdtemp(), "a.wav")
         audio = extract_audio(vpath, min(t_q, args.audio_secs), wav) if vpath else None
-        transcript = asr_transcribe(wav) if audio else ""
+        try:
+            transcript = asr_transcribe(wav) if audio else ""
+        except Exception as e:
+            print(f"  [asr-fallback] {qid} ASR失败降级为空: {type(e).__name__}", flush=True)
+            transcript = ""
 
         for arm in arms:
             f = frames if "V" in arm else None
