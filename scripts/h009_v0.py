@@ -126,7 +126,10 @@ def main():
             out = model.generate(**inputs, max_new_tokens=max_tokens, do_sample=False)
         if isinstance(out, tuple):
             out = out[0]
-        gen = out[:, inputs["input_ids"].shape[1]:]
+        seqs = getattr(out, "sequences", None)
+        if seqs is None:
+            seqs = out[0] if isinstance(out, (tuple, list)) else out
+        gen = seqs[:, inputs["input_ids"].shape[1]:]
         raw = proc.batch_decode(gen, skip_special_tokens=True)[0].strip()
         m = re.search(r"\b([A-D])\b", raw.upper())
         return (m.group(1) if m else ""), raw
