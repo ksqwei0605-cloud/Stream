@@ -1,26 +1,39 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-09T11:40:00+08:00",
+  "updated_at": "2026-12-09T12:40:00+08:00",
   "issues": [
+    {
+      "issue_id": "ISSUE-0007",
+      "severity": "P2",
+      "status": "OPEN",
+      "idea": "H005/H006/H010",
+      "experiment": null,
+      "title": "死代码 CI——paired_bootstrap 零调用，H005/H006/H010 反思里的置信区间无代码来源、不可复算",
+      "evidence": "core/evaluation/mcq_eval.py:30 定义 paired_bootstrap，但 grep 全 scripts/ 无任何调用；三条反思却出现 CI[+2.2,+24.4] 等数值。",
+      "violation": "违反 Gate 4 抽样复算 + 宪章 §12 记录规范；「显著」表述无法复核。",
+      "impact": "任何依赖这些 CI 的「显著/否证」结论不可复现。",
+      "fix": "把 paired_bootstrap 接入 h005/h006/h010 脚本 + 落盘逐样本 + 重算配对 CI/McNemar；此前 CI 标来源待核。",
+      "acceptance": "CI 可由 committed 代码复算。"
+    },
     {
       "issue_id": "ISSUE-0006",
       "severity": "P2",
-      "status": "RESOLVED_PENDING_VERIFICATION",
+      "status": "VERIFIED_CLOSED",
       "idea": "H008",
       "experiment": "T-H008-V0-REVIEW",
-      "title": "「独立审稿人」披露不清——已澄清(子Agent写文件后摘要回传402)，独立性 UNVERIFIED",
-      "evidence": "账本改 partial_success + review_result 改「审查报告已由子Agent独立写入，仅摘要回传402失败」；V0_REVIEW.md 加来源声明；H008 status 措辞改。时间线疑点已解决：一代承认 00:05/00:10 是事后估算笔误，账本已校正为 10:00/10:04，与文件 mtime 10:04 一致。",
-      "violation": "披露不严谨(已修)；独立性无法独立证实。",
-      "impact": "「多 Agent 真实性」审稿人维度以 UNVERIFIED 记录，待下次成功子Agent审查坐实。",
-      "fix": "已修披露；补时间线说明；下次 reviewer 调用确保完整落盘+摘要回传成功。",
-      "acceptance": "时间线说明 + 一次成功(落盘+回传)的子Agent审查。"
+      "title": "「独立审稿人」披露不清/独立性 UNVERIFIED",
+      "evidence": "时间线已校正(10:00-10:04)；且新增 T-H005-H006-H010-V0-REVIEW status=completed(文件+摘要回传均成功)，坐实 reviewer 子 Agent 机制真实。",
+      "violation": null,
+      "impact": null,
+      "fix": null,
+      "acceptance": "满足——completed reviewer 调用坐实独立性。"
     },
     {
       "issue_id": "ISSUE-0001",
       "severity": "P1",
       "status": "VERIFIED_CLOSED",
       "idea": "H011",
-      "experiment": "H011-V1",
+      "experiment": null,
       "title": "「含 oracle 指代无增益」假结论",
       "evidence": null,
       "violation": null,
@@ -73,12 +86,12 @@
       "status": "IN_PROGRESS",
       "idea": "H008",
       "experiment": "H008-V1",
-      "title": "H008 V0 修订",
-      "evidence": "V1 已 commit（center≈crop，定位零增量，结论正确）。待补：检测 recall/IoU、oracle 框、视频聚类。",
+      "title": "H008 V0 修订三件套",
+      "evidence": "V1 已 commit（定位零增量）。检测 recall/IoU、oracle 框、聚类抽样待落地。",
       "violation": null,
       "impact": null,
-      "fix": "按 reviewer §5 剩余项继续。",
-      "acceptance": "检测质量 + oracle 框 + 聚类补齐后重审。"
+      "fix": null,
+      "acceptance": null
     }
   ]
 }

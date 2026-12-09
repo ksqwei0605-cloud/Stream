@@ -50,7 +50,7 @@ def main():
     ]}]
     text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     try:
-        inputs = processor(text=[text], audios=[wav], return_tensors="pt")
+        inputs = processor(text=[text], audio=[wav], return_tensors="pt")
     except Exception as e:
         print(f"[h009-smoke] processor 处理音频失败: {type(e).__name__}: {e}", flush=True)
         return
