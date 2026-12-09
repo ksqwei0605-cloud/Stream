@@ -3,22 +3,233 @@
   "updated_at": "2026-12-08",
   "note": "补全所有已完成 run（回应 IRIG ISSUE-0003）。H011-V1 标记 INVALID（oracle 传字母 bug）。",
   "runs": [
-    {"run_id": "H001-V0-E000-R01", "idea": "H001", "variant": "V0", "type": "smoke", "result": {"n": 2, "acc": 1.0}, "status": "DONE", "note": "pipeline 验证"},
-    {"run_id": "H001-V1-E001-R01", "idea": "H001", "variant": "V1帧级", "type": "exploration", "result": {"uniform": 0.917, "recent": 0.833, "diff": 0.833, "random": 0.75}, "status": "DONE", "note": "n=12 smoke"},
-    {"run_id": "H001-V1-E003-R01", "idea": "H001", "variant": "V1帧级", "type": "exploration", "result": {"uniform": 0.74, "random": 0.74, "recent": 0.732, "diff": 0.708, "semantic": 0.672}, "status": "DONE", "note": "n=250 8B dev；semantic 显著差 6.8"},
-    {"run_id": "H001-V2-E004-R01", "idea": "H001", "variant": "V2空间", "type": "exploration", "result": {"res256": 0.567, "res512": 0.617, "res768": 0.633}, "status": "DONE", "note": "分辨率单调，512甜点"},
-    {"run_id": "H001-V3-E005-R01", "idea": "H001", "variant": "V3 query-select", "type": "exploration", "result": {"uniform": 0.617, "query_select": 0.583}, "status": "DONE", "note": "n=60，query-dependent 无优势"},
-    {"run_id": "H002-V0-E001-R01", "idea": "H002", "variant": "V0", "type": "exploration", "result": {"uniform": 0.473, "diff": 0.489, "anchor_diff": 0.473}, "status": "DONE", "note": "n=188 静态题，锚点无增益"},
-    {"run_id": "H005-V0-E001-R01", "idea": "H005", "variant": "V0", "type": "exploration", "result": {"subtitle": 0.578, "frame": 0.711, "both": 0.767}, "status": "DONE", "note": "n=90 字幕弱"},
-    {"run_id": "H005-V1-E002-R01", "idea": "H005", "variant": "V1题型门控", "type": "exploration", "result": {"fixed4": 0.417, "fixed16": 0.617, "gated": 0.433}, "status": "DONE", "note": "n=60 题型门控弱"},
-    {"run_id": "H005-V2-E003-R01", "idea": "H005", "variant": "V2自一致性门控", "type": "exploration", "result": {"fixed4": 0.325, "fixed16": 0.6, "gated_sc": 0.35, "oracle": 0.65}, "status": "DONE", "note": "n=40 自信地错"},
-    {"run_id": "H006-V0-E001-R01", "idea": "H006", "variant": "V0", "type": "exploration", "result": {"uniform": 0.7, "subtitle_loc": 0.617}, "status": "DONE", "note": "n=60 字幕定位不如均匀"},
-    {"run_id": "H008-V0-E001-R01", "idea": "H008", "variant": "V0", "type": "exploration", "result": {"full": 0.66, "crop": 0.7, "random": 0.72}, "status": "DONE", "note": "n=100 目标裁<随机裁，定位无信号"},
-    {"run_id": "H010-V0-E001-R01", "idea": "H010", "variant": "V0", "type": "exploration", "result": {"uniform": 0.433, "recent": 0.367, "old_latest": 0.35}, "status": "DONE", "note": "n=60 CT 端点组合不如均匀"},
-    {"run_id": "H011-V0-E001-R01", "idea": "H011", "variant": "V0", "type": "exploration", "result": {"independent": 0.32, "with_prev": 0.32}, "status": "DONE", "note": "n=150 弱提示无效"},
-    {"run_id": "H011-V1-E002-R01", "idea": "H011", "variant": "V1 frozen-gold", "type": "exploration", "result": {"independent": 0.375, "frozen_gold": 0.3875}, "status": "INVALID", "note": "IRIG ISSUE-0001：oracle 传字母而非实体全文，结论无效，待重跑"},
-    {"run_id": "H015-V0-E001-R01", "idea": "H015", "variant": "V0", "type": "analysis", "result": {"PCA512": "96.4%方差"}, "status": "DONE", "note": "向量压缩性"},
-    {"run_id": "H015-V1-E002-R01", "idea": "H015", "variant": "V1", "type": "analysis", "result": {"float32_recall1": 1.0, "float16_recall1": 0.9985, "PCA512_recall1": 0.876}, "status": "DONE", "note": "量化近无损"},
-    {"run_id": "H015-V1-E003-R01", "idea": "H015", "variant": "V1泛化", "type": "analysis", "result": {"5场景float16_recall1": "≈1.0"}, "status": "DONE", "note": "5场景泛化"}
+    {
+      "run_id": "H001-V0-E000-R01",
+      "idea": "H001",
+      "variant": "V0",
+      "type": "smoke",
+      "result": {
+        "n": 2,
+        "acc": 1.0
+      },
+      "status": "DONE",
+      "note": "pipeline 验证"
+    },
+    {
+      "run_id": "H001-V1-E001-R01",
+      "idea": "H001",
+      "variant": "V1帧级",
+      "type": "exploration",
+      "result": {
+        "uniform": 0.917,
+        "recent": 0.833,
+        "diff": 0.833,
+        "random": 0.75
+      },
+      "status": "DONE",
+      "note": "n=12 smoke"
+    },
+    {
+      "run_id": "H001-V1-E003-R01",
+      "idea": "H001",
+      "variant": "V1帧级",
+      "type": "exploration",
+      "result": {
+        "uniform": 0.74,
+        "random": 0.74,
+        "recent": 0.732,
+        "diff": 0.708,
+        "semantic": 0.672
+      },
+      "status": "DONE",
+      "note": "n=250 8B dev；semantic 显著差 6.8"
+    },
+    {
+      "run_id": "H001-V2-E004-R01",
+      "idea": "H001",
+      "variant": "V2空间",
+      "type": "exploration",
+      "result": {
+        "res256": 0.567,
+        "res512": 0.617,
+        "res768": 0.633
+      },
+      "status": "DONE",
+      "note": "分辨率单调，512甜点"
+    },
+    {
+      "run_id": "H001-V3-E005-R01",
+      "idea": "H001",
+      "variant": "V3 query-select",
+      "type": "exploration",
+      "result": {
+        "uniform": 0.617,
+        "query_select": 0.583
+      },
+      "status": "DONE",
+      "note": "n=60，query-dependent 无优势"
+    },
+    {
+      "run_id": "H002-V0-E001-R01",
+      "idea": "H002",
+      "variant": "V0",
+      "type": "exploration",
+      "result": {
+        "uniform": 0.473,
+        "diff": 0.489,
+        "anchor_diff": 0.473
+      },
+      "status": "DONE",
+      "note": "n=188 静态题，锚点无增益"
+    },
+    {
+      "run_id": "H005-V0-E001-R01",
+      "idea": "H005",
+      "variant": "V0",
+      "type": "exploration",
+      "result": {
+        "subtitle": 0.578,
+        "frame": 0.711,
+        "both": 0.767
+      },
+      "status": "DONE",
+      "note": "n=90 字幕弱"
+    },
+    {
+      "run_id": "H005-V1-E002-R01",
+      "idea": "H005",
+      "variant": "V1题型门控",
+      "type": "exploration",
+      "result": {
+        "fixed4": 0.417,
+        "fixed16": 0.617,
+        "gated": 0.433
+      },
+      "status": "DONE",
+      "note": "n=60 题型门控弱"
+    },
+    {
+      "run_id": "H005-V2-E003-R01",
+      "idea": "H005",
+      "variant": "V2自一致性门控",
+      "type": "exploration",
+      "result": {
+        "fixed4": 0.325,
+        "fixed16": 0.6,
+        "gated_sc": 0.35,
+        "oracle": 0.65
+      },
+      "status": "DONE",
+      "note": "n=40 自信地错"
+    },
+    {
+      "run_id": "H006-V0-E001-R01",
+      "idea": "H006",
+      "variant": "V0",
+      "type": "exploration",
+      "result": {
+        "uniform": 0.7,
+        "subtitle_loc": 0.617
+      },
+      "status": "DONE",
+      "note": "n=60 字幕定位不如均匀"
+    },
+    {
+      "run_id": "H008-V0-E001-R01",
+      "idea": "H008",
+      "variant": "V0",
+      "type": "exploration",
+      "result": {
+        "full": 0.66,
+        "crop": 0.7,
+        "random": 0.72
+      },
+      "status": "DONE",
+      "note": "n=100 目标裁<随机裁，定位无信号"
+    },
+    {
+      "run_id": "H010-V0-E001-R01",
+      "idea": "H010",
+      "variant": "V0",
+      "type": "exploration",
+      "result": {
+        "uniform": 0.433,
+        "recent": 0.367,
+        "old_latest": 0.35
+      },
+      "status": "DONE",
+      "note": "n=60 CT 端点组合不如均匀"
+    },
+    {
+      "run_id": "H011-V0-E001-R01",
+      "idea": "H011",
+      "variant": "V0",
+      "type": "exploration",
+      "result": {
+        "independent": 0.32,
+        "with_prev": 0.32
+      },
+      "status": "DONE",
+      "note": "n=150 弱提示无效"
+    },
+    {
+      "run_id": "H011-V1-E002-R01",
+      "idea": "H011",
+      "variant": "V1 frozen-gold",
+      "type": "exploration",
+      "result": {
+        "independent": 0.375,
+        "frozen_gold": 0.3875
+      },
+      "status": "INVALID",
+      "note": "IRIG ISSUE-0001：oracle 传字母 bug，已修复重跑见 H011-V1-E002-R02"
+    },
+    {
+      "run_id": "H015-V0-E001-R01",
+      "idea": "H015",
+      "variant": "V0",
+      "type": "analysis",
+      "result": {
+        "PCA512": "96.4%方差"
+      },
+      "status": "DONE",
+      "note": "向量压缩性"
+    },
+    {
+      "run_id": "H015-V1-E002-R01",
+      "idea": "H015",
+      "variant": "V1",
+      "type": "analysis",
+      "result": {
+        "float32_recall1": 1.0,
+        "float16_recall1": 0.9985,
+        "PCA512_recall1": 0.876
+      },
+      "status": "DONE",
+      "note": "量化近无损"
+    },
+    {
+      "run_id": "H015-V1-E003-R01",
+      "idea": "H015",
+      "variant": "V1泛化",
+      "type": "analysis",
+      "result": {
+        "5场景float16_recall1": "≈1.0"
+      },
+      "status": "DONE",
+      "note": "5场景泛化"
+    },
+    {
+      "run_id": "H011-V1-E002-R02",
+      "idea": "H011",
+      "variant": "V1 frozen-gold(修复)",
+      "type": "exploration",
+      "result": {
+        "independent": 0.367,
+        "frozen_gold": 0.36
+      },
+      "status": "DONE",
+      "note": "修复后 oracle 传实体全文，仍无增益(-0.7 ns)；但受地板效应影响，不定论否证"
+    }
   ]
 }
