@@ -1,16 +1,14 @@
 # H009 — 当前状态
 
-- **状态**：BLOCKED（根因已定位：transformers 版本冲突，非 torch）
-- **Gate-0 已通过**：音频确实进入 Omni（mel 频谱 1×128×800），canary 回答 "Cough"。
-- **根因（2026-12-09 最终定位）**：
-  - Qwen3-Omni-30B-A3B 的 config.json 写 `transformers_version: 4.57.0.dev0`，而服务器装的是 **transformers 5.26.0**。
-  - transformers 5.x 改了 Qwen3-Omni 的 config 结构：期望 `talker_config` 里有 `audio_config`，但模型 config（为 4.57 保存）没有 → `Qwen3OmniMoeTalkerConfig has no attribute audio_config`。
-  - **不是 torch 问题**（之前误判，已把 torch 降回 2.8.0+cu128 恢复原状，但 audio_config 依旧）。
-- **修复方向（非平凡，需谨慎）**：
-  1. 降 transformers 到 4.57.x（或模型卡要求的版本）——但需确认 Qwen3-VL-4B/8B 系列（H001/H005 等用过）在 4.57 下也能跑，否则用**独立 conda 环境**装 4.57 专门跑 Omni。
-  2. 或从 HF 重新下载与 transformers 5.26 兼容的 Qwen3-Omni 权重（若存在新版 config）。
-- **下一步**：解决 transformers 版本后重跑六臂阶梯，看 H0（ER/SD 音频独有、SCU 视觉独有）。
-
-## 关键文件
-- `scripts/h009_v0.py`（六臂已写好，ASR 用 soundfile + fallback）
-- `ideas/H009/ORIGINAL_IDEA_ANALYSIS.md`（完整 V0 设计 + 止损判据）
+- **状态**：BLOCKED（transformers 双向不兼容：4.57 图像OK音频空、5.26 音频OK图像坏）
+- **V0 已跑通六臂**（20 题 ER）：V=25% / T=30% / V+T=25%（视觉文本臂，接近随机25%）；**A=0% / V+A=0% / V+A+T=0%（音频臂空预测，音频输入坏）**。
+- **根因链**：
+  1. 模型 config 写 `transformers_version: 4.57.0.dev0`（dev 版本）。
+  2. transformers 5.26：音频输入 OK（smoke canary "Cough"），但图像输入报 `talker_config 缺 audio_config`。
+  3. transformers 4.57（release）：图像 OK（V 臂出分），但音频输入产生空输出（A 臂 0%）。
+  → **双向不兼容**，需精确匹配 4.57.0.dev0 或找到兼容的 dev/commit，或用其它音频加载方式。
+- **下一步（留给新会话）**：
+  1. 装 `transformers==4.57.0.dev0`（从 GitHub commit）或查 Qwen3-Omni 模型卡的确切 transformers 要求；
+  2. 或分离：图像用 4.57、音频用 5.26（两个 conda 环境分别跑 V/A 臂）；
+  3. 或换音频表示（clap-htsat-fused 音频事件特征 → 文本，降级 claim）。
+- **关键文件**：`scripts/h009_v0.py`（六臂已写好）、`ideas/H009/ORIGINAL_IDEA_ANALYSIS.md`（设计+止损）。
